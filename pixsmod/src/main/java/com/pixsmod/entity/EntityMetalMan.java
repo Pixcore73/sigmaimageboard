@@ -91,8 +91,12 @@ public final class EntityMetalMan extends EntityMob {
         if (source.getTrueSource() instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer) source.getTrueSource();
             ItemStack held = player.getHeldItemMainhand();
-            if (held.isEmpty() || held.getItem().getRegistryName() == null ||
-                    !held.getItem().getRegistryName().toString().startsWith("pixsmod:")) amount *= 0.35F;
+            boolean modTool = !held.isEmpty()
+                    && held.getItem().getRegistryName() != null
+                    && "pixsmod".equals(held.getItem().getRegistryName().getNamespace())
+                    && (held.getItem() instanceof net.minecraft.item.ItemTool
+                        || held.getItem() instanceof net.minecraft.item.ItemSword);
+            if (!modTool) amount *= 0.35F;
         }
         return super.attackEntityFrom(source, amount);
     }
