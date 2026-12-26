@@ -12,7 +12,7 @@ public final class BlockMineableBedrock extends Block {
         super(Material.ROCK);
         setRegistryName("mineable_bedrock");
         setTranslationKey("pixsmod:mineable_bedrock");
-        setHardness(48.0F);
+        setHardness(100.0F);
         setResistance(6000.0F);
         setHarvestLevel("pickaxe", 3);
     }
