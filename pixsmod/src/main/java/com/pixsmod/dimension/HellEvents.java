@@ -49,7 +49,7 @@ public final class HellEvents {
     public static void onBedrockBreak(BlockEvent.BreakEvent event) {
         World world = event.getWorld();
         if (world.isRemote || !(event.getState().getBlock() instanceof BlockMineableBedrock)) return;
-        EntityPlayer player = event.player;
+        EntityPlayer player = event.getPlayer();
         if (!(player instanceof EntityPlayerMP)) return;
         EntityPlayerMP serverPlayer = (EntityPlayerMP) player;
         int dimension = world.provider.getDimension();
