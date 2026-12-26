@@ -45,10 +45,8 @@ public final class EntityArrowStalker extends EntityMob {
         double dz = target.posZ - this.posZ;
         double length = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (length > 0.001D) {
-            double speed = 0.11D;
-            // Path navigation makes it turn around walls rather than phase through blocks.
-            this.getMoveHelper().setMoveTo(this.posX + dx / length * 4.0D,
-                    this.posY + dy / length * 4.0D, this.posZ + dz / length * 4.0D, speed);
+            // Use the normal navigator rather than direct movement: it routes through cave passages.
+            this.getNavigator().tryMoveToEntityLiving(target, 0.11D);
             this.rotationYaw = (float)(MathHelper.atan2(dz, dx) * (180D / Math.PI)) - 90.0F;
         }
     }
