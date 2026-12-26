@@ -29,6 +29,7 @@ public final class ModelRegistration {
         register(ModItems.LEAD_NUGGET);
         register(ModItems.IRON_NUGGET);
         register(ModItems.GOLD_NUGGET);
+        register(ModItems.IRON_CHUNK);
         register(Item.getItemFromBlock(ModBlocks.COPPER_ORE));
         register(Item.getItemFromBlock(ModBlocks.SILVER_ORE));
         register(Item.getItemFromBlock(ModBlocks.LEAD_ORE));
