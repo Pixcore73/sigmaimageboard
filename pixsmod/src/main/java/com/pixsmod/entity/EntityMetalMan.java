@@ -167,10 +167,8 @@ public final class EntityMetalMan extends EntityMob {
             }
             if (cause != null && (cause.isExplosion() || cause == DamageSource.LAVA)) {
                 int chunks = 10 + this.rand.nextInt(11);
-                for (int i = 0; i < chunks; i++) {
-                    this.world.spawnEntity(new EntityItem(this.world, this.posX, this.posY + 0.25D, this.posZ,
-                            new ItemStack(com.pixsmod.init.ModItems.IRON_CHUNK, 1)));
-                }
+                this.world.spawnEntity(new EntityItem(this.world, this.posX, this.posY + 0.25D, this.posZ,
+                        new ItemStack(com.pixsmod.init.ModItems.IRON_CHUNK, chunks)));
             }
         }
         super.onDeath(cause);
