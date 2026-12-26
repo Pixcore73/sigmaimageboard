@@ -83,13 +83,15 @@ public final class InvasionController {
         } else if (stage == 2) {
             invader = roll < 60 ? new EntityArrowStalker(world) : new EntityLivingFire(world);
         } else if (stage == 3) {
-            if (roll < 40) invader = new EntityArrowStalker(world);
-            else if (roll < 75) invader = new EntityLivingFire(world);
+            if (roll < 8) invader = new EntityHellDemon(world);
+            else if (roll < 42) invader = new EntityArrowStalker(world);
+            else if (roll < 76) invader = new EntityLivingFire(world);
             else invader = new EntityMetalMan(world);
         } else {
-            if (roll < 34) invader = new EntityArrowStalker(world);
-            else if (roll < 62) invader = new EntityLivingFire(world);
-            else if (roll < 86) invader = new EntityMetalMan(world);
+            if (roll < 8) invader = new EntityHellDemon(world);
+            else if (roll < 36) invader = new EntityArrowStalker(world);
+            else if (roll < 64) invader = new EntityLivingFire(world);
+            else if (roll < 87) invader = new EntityMetalMan(world);
             else if (roll < 98) invader = new EntityPearler(world);
             else invader = new net.minecraft.entity.monster.EntityBlaze(world);
         }
