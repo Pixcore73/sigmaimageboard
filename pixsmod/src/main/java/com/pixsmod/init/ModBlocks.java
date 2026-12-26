@@ -19,12 +19,17 @@ public final class ModBlocks {
     public static final Block MINEABLE_BEDROCK = new com.pixsmod.blocks.BlockMineableBedrock();
     public static final Block SULFUR = new com.pixsmod.blocks.BlockSulfur();
     public static final Block SULFUR_FIRE = new com.pixsmod.blocks.BlockSulfurFire();
+    public static final Block COPPER_BLOCK = new com.pixsmod.blocks.BlockMetalStorage("copper", 5.0F);
+    public static final Block SILVER_BLOCK = new com.pixsmod.blocks.BlockMetalStorage("silver", 5.0F);
+    public static final Block LEAD_BLOCK = new com.pixsmod.blocks.BlockMetalStorage("lead", 4.0F);
+    public static final Block GOLD_BLOCK = new com.pixsmod.blocks.BlockMetalStorage("gold", 3.0F);
+    public static final Block IRON_BLOCK = new com.pixsmod.blocks.BlockMetalStorage("iron", 5.0F);
 
     public static void register() { }
 
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
-        event.getRegistry().registerAll(COPPER_ORE, SILVER_ORE, LEAD_ORE, IRON_ORE, GOLD_ORE, MINEABLE_BEDROCK, SULFUR, SULFUR_FIRE);
+        event.getRegistry().registerAll(COPPER_ORE, SILVER_ORE, LEAD_ORE, IRON_ORE, GOLD_ORE, MINEABLE_BEDROCK, SULFUR, SULFUR_FIRE, COPPER_BLOCK, SILVER_BLOCK, LEAD_BLOCK, GOLD_BLOCK, IRON_BLOCK);
     }
 
     @SubscribeEvent
