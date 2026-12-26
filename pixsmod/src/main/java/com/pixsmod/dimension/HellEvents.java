@@ -29,16 +29,35 @@ public final class HellEvents {
         World world = event.getWorld();
         if (world.isRemote) return;
         Chunk chunk = event.getChunk();
-        int minY = world.provider.getDimension() == 0 ? 0 : 120;
-        int maxY = world.provider.getDimension() == 0 ? 5 : 128;
-        if (world.provider.getDimension() != 0 && world.provider.getDimension() != HellDimension.ID) return;
+        int dimension = world.provider.getDimension();
+        if (dimension != 0 && dimension != HellDimension.ID) return;
 
+        int minY = dimension == 0 ? 0 : 120;
+        int maxY = dimension == 0 ? 5 : 128;
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
                 for (int y = minY; y < maxY; y++) {
                     BlockPos pos = new BlockPos((chunk.x << 4) + x, y, (chunk.z << 4) + z);
                     if (chunk.getBlockState(pos).getBlock() == Blocks.BEDROCK) {
                         chunk.setBlockState(pos, com.pixsmod.init.ModBlocks.MINEABLE_BEDROCK.getDefaultState());
+                    }
+                }
+            }
+        }
+
+        if (dimension == HellDimension.ID) {
+            // Hell is deliberately light-starved: remove the Nether's bright lava and
+            // glowstone pockets, replacing ordinary fire with our faint blue sulfur flame.
+            for (int x = 0; x < 16; x++) {
+                for (int z = 0; z < 16; z++) {
+                    for (int y = 0; y < 128; y++) {
+                        BlockPos pos = new BlockPos((chunk.x << 4) + x, y, (chunk.z << 4) + z);
+                        net.minecraft.block.Block block = chunk.getBlockState(pos).getBlock();
+                        if (block == Blocks.GLOWSTONE || block == Blocks.LAVA || block == Blocks.FLOWING_LAVA) {
+                            chunk.setBlockState(pos, Blocks.NETHERRACK.getDefaultState());
+                        } else if (block == Blocks.FIRE) {
+                            chunk.setBlockState(pos, com.pixsmod.init.ModBlocks.SULFUR_FIRE.getDefaultState());
+                        }
                     }
                 }
             }
