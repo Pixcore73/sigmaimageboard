@@ -2,7 +2,6 @@ package com.pixsmod.blocks;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.util.DamageSource;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -39,7 +38,6 @@ public final class BlockSulfurFire extends Block {
     public void onEntityCollision(World world, BlockPos pos, IBlockState state, Entity entity) {
         if (!world.isRemote) {
             entity.setFire(3);
-            entity.attackEntityFrom(DamageSource.IN_FIRE, 1.0F);
         }
     }
 
