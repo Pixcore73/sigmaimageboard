@@ -167,7 +167,7 @@ def texture_entities():
         write_png(entity_dir / (name + ".png"), entity_texture(color, 1200 + i, 64, 32 if name == "prize_slime" else 64), 64, 32 if name == "prize_slime" else 64)
     write_png(entity_dir / "red_fish.png", entity_texture((188, 42, 35), 1310, 64, 32))
     write_png(entity_dir / "brown_fish.png", entity_texture((116, 71, 39), 1311, 64, 32))
-    write_png(entity_dir / "arrow_stalker.png", entity_texture((115, 83, 49), 1312, 32, 16))
+    write_png(entity_dir / "arrow_stalker.png", entity_texture((115, 83, 49), 1312, 64, 16), 64, 16)
 
 
 def texture_armor(metals):
