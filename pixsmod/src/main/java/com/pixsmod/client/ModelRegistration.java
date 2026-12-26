@@ -37,6 +37,11 @@ public final class ModelRegistration {
         register(Item.getItemFromBlock(ModBlocks.GOLD_ORE));
         register(Item.getItemFromBlock(ModBlocks.MINEABLE_BEDROCK));
         register(Item.getItemFromBlock(ModBlocks.SULFUR));
+        register(Item.getItemFromBlock(ModBlocks.COPPER_BLOCK));
+        register(Item.getItemFromBlock(ModBlocks.SILVER_BLOCK));
+        register(Item.getItemFromBlock(ModBlocks.LEAD_BLOCK));
+        register(Item.getItemFromBlock(ModBlocks.GOLD_BLOCK));
+        register(Item.getItemFromBlock(ModBlocks.IRON_BLOCK));
         for (Item item : MetalItems.all()) register(item);
     }
 
