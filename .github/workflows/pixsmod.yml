@@ -33,6 +33,10 @@ jobs:
         working-directory: pixsmod
         run: python3 generate_resources.py
 
+      - name: Verify generated resources
+        working-directory: pixsmod
+        run: python3 verify_resources.py
+
       - name: Compile Forge mod
         working-directory: pixsmod
         run: gradle --no-daemon --stacktrace clean build
