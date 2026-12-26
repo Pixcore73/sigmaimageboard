@@ -3,6 +3,7 @@ package com.pixsmod.init;
 import com.pixsmod.PixsMod;
 import com.pixsmod.items.ItemMediumNugget;
 import net.minecraft.item.Item;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -20,8 +21,8 @@ public final class ModItems {
     public static final Item COPPER_NUGGET = nugget("copper");
     public static final Item SILVER_NUGGET = nugget("silver");
     public static final Item LEAD_NUGGET = nugget("lead");
-    public static final Item IRON_NUGGET = nugget("iron");
-    public static final Item GOLD_NUGGET = nugget("gold");
+    public static final Item IRON_NUGGET = Items.IRON_NUGGET;
+    public static final Item GOLD_NUGGET = Items.GOLD_NUGGET;
     public static final Item IRON_CHUNK = new Item();
     static { IRON_CHUNK.setRegistryName("iron_chunk"); IRON_CHUNK.setTranslationKey("pixsmod:iron_chunk"); IRON_CHUNK.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MATERIALS); }
 
@@ -38,7 +39,7 @@ public final class ModItems {
     public static void registerItems(RegistryEvent.Register<Item> event) {
         event.getRegistry().registerAll(MEDIUM_COPPER, MEDIUM_SILVER, MEDIUM_LEAD,
                 MEDIUM_IRON, MEDIUM_GOLD, COPPER_NUGGET, SILVER_NUGGET,
-                LEAD_NUGGET, IRON_NUGGET, GOLD_NUGGET, IRON_CHUNK);
+                LEAD_NUGGET, IRON_CHUNK);
         event.getRegistry().registerAll(MetalItems.all().toArray(new Item[0]));
     }
 
