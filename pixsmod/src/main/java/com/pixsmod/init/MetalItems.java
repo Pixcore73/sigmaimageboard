@@ -4,6 +4,7 @@ import com.pixsmod.PixsMod;
 import com.pixsmod.init.ModBlocks;
 import com.pixsmod.items.ItemMetalPickaxe;
 import com.pixsmod.items.ItemMetalAxe;
+import com.pixsmod.items.ItemMetalArmor;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
@@ -128,7 +129,7 @@ public final class MetalItems {
     }
 
     private static ItemArmor armor(ItemArmor.ArmorMaterial material, EntityEquipmentSlot slot, String name) {
-        ItemArmor result = new ItemArmor(material, 0, slot);
+        ItemArmor result = new ItemMetalArmor(material, slot, metal);
         result.setRegistryName(name);
         result.setTranslationKey("pixsmod:" + name);
         result.setCreativeTab(net.minecraft.creativetab.CreativeTabs.COMBAT);
@@ -145,7 +146,7 @@ public final class MetalItems {
     private static void addArmor(String metal, ItemArmor.ArmorMaterial material,
                                  EntityEquipmentSlot slot, String suffix) {
         String name = metal + "_" + suffix;
-        ItemArmor result = new ItemArmor(material, 0, slot);
+        ItemArmor result = new ItemMetalArmor(material, slot, name.substring(0, name.lastIndexOf("_")));
         result.setRegistryName(name);
         result.setTranslationKey("pixsmod:" + name);
         result.setCreativeTab(net.minecraft.creativetab.CreativeTabs.COMBAT);
