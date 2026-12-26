@@ -96,6 +96,10 @@ tasks.register("stageDevRuntimeMods") {
             from sideFixJars
             into file("run/server/mods")
         }
-        println("Staged ForgeSideFix: " + sideFixJars.first().absolutePath)
+        copy {
+            from sideFixJars
+            into file("run/mods")
+        }
+        println("Staged ForgeSideFix for dedicated server and client: " + sideFixJars.first().absolutePath)
     }
 }
