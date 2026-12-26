@@ -88,7 +88,11 @@ public final class HellEvents {
         int x = spawn.getX() + (int)(Math.cos(angle) * distance);
         int z = spawn.getZ() + (int)(Math.sin(angle) * distance);
         BlockPos floor = hell.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
-        player.changeDimension(HellDimension.ID,
-                new HellTeleporter(hell, x, floor.getY() + 1, z));
+        double y = floor.getY() + 1;
+        if (player.dimension == HellDimension.ID) {
+            player.setPositionAndUpdate(x + 0.5D, y, z + 0.5D);
+        } else {
+            player.changeDimension(HellDimension.ID, new HellTeleporter(hell, x, y, z));
+        }
     }
 }
