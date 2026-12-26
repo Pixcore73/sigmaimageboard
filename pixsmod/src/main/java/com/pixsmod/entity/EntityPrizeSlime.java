@@ -34,7 +34,7 @@ public final class EntityPrizeSlime extends EntitySlime {
     @Override
     protected int getExperiencePoints(EntityPlayer player) {
         // Only the smallest children yield experience, about five levels across a full split tree.
-        return this.getSlimeSize() == 1 ? 5 : 0;
+        return this.getSlimeSize() == 1 ? 6 : 0;
     }
 
     @Override
