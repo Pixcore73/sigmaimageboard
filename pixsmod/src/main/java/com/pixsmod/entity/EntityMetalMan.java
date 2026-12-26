@@ -163,7 +163,7 @@ public final class EntityMetalMan extends EntityMob {
                 int chunks = 10 + this.rand.nextInt(11);
                 for (int i = 0; i < chunks; i++) {
                     this.world.spawnEntity(new EntityItem(this.world, this.posX, this.posY + 0.25D, this.posZ,
-                            new ItemStack(MetalItems.IRON_INGOT, 1)));
+                            new ItemStack(com.pixsmod.init.ModItems.IRON_CHUNK, 1)));
                 }
             }
         }
