@@ -78,7 +78,7 @@ public final class InvasionController {
         int x = (int)player.posX + world.rand.nextInt(49) - 24;
         int z = (int)player.posZ + world.rand.nextInt(49) - 24;
         BlockPos ground = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
-        int light = world.getLightFromNeighbors(ground.up());
+        int light = world.getLightFromNeighbors(player.getPosition());
         if (light == 0) chance *= 1.5D;
         if (world.rand.nextDouble() >= chance) return;
 
