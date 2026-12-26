@@ -2,6 +2,9 @@ package com.pixsmod.entity;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityTippedArrow;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -30,7 +33,16 @@ public final class EntityLimitedSkeleton extends EntitySkeleton {
             return;
         }
         --this.arrows;
-        super.attackEntityWithRangedAttack(target, distanceFactor);
+        EntityArrow arrow = new EntityTippedArrow(this.world, this);
+        double dx = target.posX - this.posX;
+        double dy = target.posY + target.height * 0.34D - arrow.posY;
+        double dz = target.posZ - this.posZ;
+        float arc = (float)(Math.sqrt(dx * dx + dz * dz) * 0.18D);
+        arrow.shoot(dx, dy + arc, dz, 1.25F, 17.0F);
+        arrow.setDamage(1.0D);
+        this.playSound(SoundEvents.ENTITY_SKELETON_SHOOT, 1.0F,
+                0.72F + this.rand.nextFloat() * 0.12F);
+        this.world.spawnEntity(arrow);
     }
 
     @Override
