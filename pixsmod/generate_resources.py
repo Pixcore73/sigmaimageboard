@@ -225,6 +225,43 @@ def register_hell_block_models(lang):
     lang["tile.pixsmod:sulfur_fire.name"] = "Sulfur Fire"
 
 
+
+
+def texture_metal_block(rgb, seed):
+    rng = random.Random(seed)
+    rows = []
+    for y in range(16):
+        row = []
+        for x in range(16):
+            edge = x in (0, 1, 14, 15) or y in (0, 15)
+            shine = 1.16 if x in (2, 3) else 0.82 if x in (12, 13) else 1.0
+            shade = 0.91 + 0.08 * ((x + y) % 4) / 3.0
+            if edge:
+                shade *= 0.72
+            row.append(tuple(max(0, min(255, int(v * shine * shade) + rng.choice((-2, 0, 2))))
+                             for v in rgb) + (255,))
+        rows.append(row)
+    return rows
+
+
+def register_metal_storage_models(metals, lang):
+    for i, (metal, rgb) in enumerate(metals.items()):
+        name = metal + "_block"
+        write_png(ASSET / "textures/blocks" / (name + ".png"),
+                  texture_metal_block(rgb, 1700 + i))
+        model(ASSET / "models/block" / (name + ".json"), {
+            "parent": "block/cube_all",
+            "textures": {"all": "pixsmod:blocks/" + name}
+        })
+        model(ASSET / "blockstates" / (name + ".json"), {
+            "variants": {"normal": {"model": "pixsmod:" + name}}
+        })
+        model(ASSET / "models/item" / (name + ".json"), {
+            "parent": "pixsmod:block/" + name
+        })
+        lang["tile.pixsmod:" + name + ".name"] = metal.capitalize() + " Block"
+
+
 def main():
     metals = {
         "copper": (210, 112, 54),
@@ -308,6 +345,7 @@ def main():
     lang["item.iron_chunk.name"] = "Iron Chunk"
     texture_hell_blocks()
     register_hell_block_models(lang)
+    register_metal_storage_models(metals, lang)
 
     # Rusted soldier equipment uses a deliberately oxidized, low-saturation palette.
     rust = (132, 82, 58)
