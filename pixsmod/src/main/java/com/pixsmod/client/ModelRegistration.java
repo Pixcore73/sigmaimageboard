@@ -2,7 +2,8 @@ package com.pixsmod.client;
 
 import com.pixsmod.PixsMod;
 import com.pixsmod.init.ModBlocks;
-import com.pixsmod.init.ModItems;\nimport com.pixsmod.init.MetalItems;
+import com.pixsmod.init.ModItems;
+import com.pixsmod.init.MetalItems;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.util.ResourceLocation;
@@ -32,7 +33,10 @@ public final class ModelRegistration {
         register(Item.getItemFromBlock(ModBlocks.SILVER_ORE));
         register(Item.getItemFromBlock(ModBlocks.LEAD_ORE));
         register(Item.getItemFromBlock(ModBlocks.IRON_ORE));
-        register(Item.getItemFromBlock(ModBlocks.GOLD_ORE));\n        register(Item.getItemFromBlock(ModBlocks.MINEABLE_BEDROCK));\n        register(Item.getItemFromBlock(ModBlocks.SULFUR));\n        for (Item item : MetalItems.all()) register(item);
+        register(Item.getItemFromBlock(ModBlocks.GOLD_ORE));
+        register(Item.getItemFromBlock(ModBlocks.MINEABLE_BEDROCK));
+        register(Item.getItemFromBlock(ModBlocks.SULFUR));
+        for (Item item : MetalItems.all()) register(item);
     }
 
     private static void register(Item item) {
