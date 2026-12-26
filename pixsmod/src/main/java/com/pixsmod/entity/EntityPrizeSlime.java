@@ -1,16 +1,13 @@
 package com.pixsmod.entity;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.ai.EntityAIAvoidEntity;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 
-/** Rare, non-aggressive prize slime. Its children are also prize slimes. */
+/** Rare, non-aggressive prize slime. Its children remain prize slimes and flee players. */
 public final class EntityPrizeSlime extends EntitySlime {
     public EntityPrizeSlime(World world) {
         super(world);
@@ -21,8 +18,7 @@ public final class EntityPrizeSlime extends EntitySlime {
     protected void initEntityAI() {
         this.tasks.taskEntries.clear();
         this.targetTasks.taskEntries.clear();
-        // It knows players at long range and only attempts to escape them.
-        this.tasks.addTask(1, new EntityAIAvoidEntity<EntityPlayer>(this, EntityPlayer.class, 4096.0F, 1.1D, 1.55D));
+        this.tasks.addTask(1, new FleePlayers(this));
     }
 
     @Override
@@ -31,18 +27,13 @@ public final class EntityPrizeSlime extends EntitySlime {
     }
 
     @Override
-    protected void setSlimeSize(int size, boolean resetHealth) {
-        super.setSlimeSize(size, resetHealth);
-    }
-
-    @Override
     public void onCollideWithPlayer(EntityPlayer player) {
-        // A prize slime never damages or pushes a player.
+        // Harmless: touching the prize slime never deals damage.
     }
 
     @Override
     protected int getExperiencePoints(EntityPlayer player) {
-        // The standard 4 -> 2 -> 1 split tree yields roughly five early-game levels overall.
+        // Only the smallest children yield experience, about five levels across a full split tree.
         return this.getSlimeSize() == 1 ? 5 : 0;
     }
 
@@ -54,5 +45,45 @@ public final class EntityPrizeSlime extends EntitySlime {
     @Override
     public boolean getCanSpawnHere() {
         return super.getCanSpawnHere() && this.world.getDifficulty() != net.minecraft.world.EnumDifficulty.PEACEFUL;
+    }
+
+    private static final class FleePlayers extends EntityAIBase {
+        private final EntityPrizeSlime slime;
+        private EntityPlayer nearest;
+
+        FleePlayers(EntityPrizeSlime slime) {
+            this.slime = slime;
+            setMutexBits(3);
+        }
+
+        @Override
+        public boolean shouldExecute() {
+            nearest = null;
+            double best = 4096.0D * 4096.0D;
+            for (EntityPlayer player : slime.world.playerEntities) {
+                double distance = slime.getDistanceSq(player);
+                if (distance < best) {
+                    best = distance;
+                    nearest = player;
+                }
+            }
+            return nearest != null;
+        }
+
+        @Override
+        public void updateTask() {
+            if (nearest == null || !nearest.isEntityAlive()) return;
+            double dx = slime.posX - nearest.posX;
+            double dz = slime.posZ - nearest.posZ;
+            double length = Math.sqrt(dx * dx + dz * dz);
+            if (length < 0.01D) {
+                dx = slime.rand.nextDouble() - 0.5D;
+                dz = slime.rand.nextDouble() - 0.5D;
+                length = Math.sqrt(dx * dx + dz * dz);
+            }
+            double tx = slime.posX + dx / length * 12.0D;
+            double tz = slime.posZ + dz / length * 12.0D;
+            slime.getNavigator().tryMoveToXYZ(tx, slime.posY, tz, 1.25D);
+        }
     }
 }
