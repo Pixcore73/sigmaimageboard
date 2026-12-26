@@ -56,6 +56,12 @@ public final class EntityLimitedSkeleton extends EntitySkeleton {
     }
 
     @Override
+    protected void dropFewItems(boolean wasRecentlyHit, int lootingModifier) {
+        super.dropFewItems(wasRecentlyHit, lootingModifier);
+        if (this.arrows > 0) this.dropItem(Items.ARROW, Math.min(MAX_ARROWS, this.arrows));
+    }
+
+    @Override
     public void readEntityFromNBT(NBTTagCompound compound) {
         super.readEntityFromNBT(compound);
         this.arrows = compound.hasKey("PixsArrows") ? Math.max(0, Math.min(MAX_ARROWS, compound.getInteger("PixsArrows"))) : 5;
