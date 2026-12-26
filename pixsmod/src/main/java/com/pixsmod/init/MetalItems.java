@@ -129,7 +129,7 @@ public final class MetalItems {
     }
 
     private static ItemArmor armor(ItemArmor.ArmorMaterial material, EntityEquipmentSlot slot, String name) {
-        ItemArmor result = new ItemMetalArmor(material, slot, metal);
+        ItemArmor result = new ItemMetalArmor(material, slot, name.substring(0, name.lastIndexOf("_")));
         result.setRegistryName(name);
         result.setTranslationKey("pixsmod:" + name);
         result.setCreativeTab(net.minecraft.creativetab.CreativeTabs.COMBAT);
