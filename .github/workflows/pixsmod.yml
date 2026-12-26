@@ -45,8 +45,15 @@ jobs:
         working-directory: pixsmod
         shell: bash
         run: |
-          mkdir -p run/server
-          echo eula=true > run/server/eula.txt
+          mkdir -p run/server run
+          printf 'eula=true\n' > eula.txt
+          printf 'eula=true\n' > run/eula.txt
+          printf 'eula=true\n' > run/server/eula.txt
+          echo "Smoke test working directory: $PWD"
+          for file in eula.txt run/eula.txt run/server/eula.txt; do
+            echo "--- $file"
+            cat "$file"
+          done
           set +e
           timeout --signal=TERM 180s gradle --no-daemon runServer > server-smoke.log 2>&1
           status=$?
