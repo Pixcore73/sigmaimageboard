@@ -41,6 +41,15 @@ jobs:
         working-directory: pixsmod
         run: gradle --no-daemon --stacktrace clean build
 
+      - name: Stage the Forge 1.12 development compatibility helper
+        working-directory: pixsmod
+        run: |
+          gradle --no-daemon stageDevRuntimeMods
+          SIDEFIX_JAR=$(find run/server/mods -maxdepth 1 -type f -iname '*forgesidefix*.jar' -print -quit)
+          test -n "$SIDEFIX_JAR"
+          echo "Staged helper manifest:"
+          unzip -p "$SIDEFIX_JAR" META-INF/MANIFEST.MF
+
       - name: Boot dedicated server and verify mod initialization
         working-directory: pixsmod
         shell: bash
