@@ -288,27 +288,6 @@ def register_metal_storage_models(metals, lang):
         lang["tile.pixsmod:" + name + ".name"] = metal.capitalize() + " Block"
 
 
-def disable_removed_stone_tool_advancements():
-    # Keep vanilla recipe-unlock advancements loadable after their recipes are removed.
-    disabled = {
-        "tools/stone_pickaxe": "Stone Pickaxe",
-        "tools/stone_shovel": "Stone Shovel",
-        "tools/stone_hoe": "Stone Hoe",
-        "combat/stone_sword": "Stone Sword",
-    }
-    root = ROOT / "assets/minecraft/advancements/recipes"
-    for relative, display in disabled.items():
-        data = {
-            "parent": "minecraft:recipes/root",
-            "criteria": {
-                "never": {"trigger": "minecraft:impossible"}
-            }
-        }
-        path = root / (relative + ".json")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-
-
 def main():
     metals = {
         "copper": (210, 112, 54),
@@ -393,7 +372,6 @@ def main():
     texture_hell_blocks()
     register_hell_block_models(lang)
     register_metal_storage_models(metals, lang)
-    disable_removed_stone_tool_advancements()
 
     # Rusted soldier equipment uses a deliberately oxidized, low-saturation palette.
     rust = (132, 82, 58)
