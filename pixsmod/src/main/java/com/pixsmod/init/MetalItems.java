@@ -1,6 +1,6 @@
 package com.pixsmod.init;
 
-import com.pixsmod.PixsMod;
+import com.pixsmod.PixsMod;\nimport com.pixsmod.items.ItemMetalPickaxe;\nimport com.pixsmod.items.ItemMetalAxe;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
@@ -206,7 +206,7 @@ public final class MetalItems {
         }
         String name = metal + "_" + suffix;
         for (Item item : ITEMS) {
-            if (name.equals(item.getRegistryName().getResourcePath()) && item instanceof ItemArmor) {
+            if (name.equals(item.getRegistryName().getPath()) && item instanceof ItemArmor) {
                 return (ItemArmor) item;
             }
         }
