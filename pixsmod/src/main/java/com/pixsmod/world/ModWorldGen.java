@@ -23,6 +23,7 @@ public final class ModWorldGen implements IWorldGenerator {
             generateOre(world, random, chunkX * 16, chunkZ * 16, ModBlocks.LEAD_ORE, 4, 6, 12, 64);
             generateOre(world, random, chunkX * 16, chunkZ * 16, ModBlocks.IRON_ORE, 5, 7, 4, 72);
             generateOre(world, random, chunkX * 16, chunkZ * 16, ModBlocks.GOLD_ORE, 2, 5, 4, 32);
+            generateBedrockOre(world, random, chunkX, chunkZ);
         } else if (world.provider.getDimension() == com.pixsmod.dimension.HellDimension.ID) {
             generateHellDecorations(world, random, chunkX, chunkZ);
         }
@@ -37,6 +38,20 @@ public final class ModWorldGen implements IWorldGenerator {
             int y = minY + random.nextInt(range);
             int z = chunkZ + random.nextInt(16);
             generator.generate(world, random, new BlockPos(x, y, z));
+        }
+    }
+
+    private void generateBedrockOre(World world, Random random, int chunkX, int chunkZ) {
+        Block[] ores = {ModBlocks.COPPER_ORE, ModBlocks.SILVER_ORE, ModBlocks.LEAD_ORE,
+                ModBlocks.IRON_ORE, ModBlocks.GOLD_ORE};
+        for (int attempt = 0; attempt < 12; attempt++) {
+            int x = (chunkX << 4) + random.nextInt(16);
+            int z = (chunkZ << 4) + random.nextInt(16);
+            int y = random.nextInt(5);
+            BlockPos pos = new BlockPos(x, y, z);
+            if (world.getBlockState(pos).getBlock() == Blocks.BEDROCK && random.nextInt(4) == 0) {
+                world.setBlockState(pos, ores[random.nextInt(ores.length)].getDefaultState(), 2);
+            }
         }
     }
 
