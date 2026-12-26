@@ -31,6 +31,11 @@ repositories {
 // Forge 1.12.2's ModDiscoverer uses ASM 5.2 and tries to scan every runtime
 // classpath jar. Newer ASM 6.x jars contain module-info.class, which ASM 5.2
 // cannot parse and causes the dedicated server to crash before mod loading.
+configurations.configureEach {
+    // Mergetool adds conflicting FML Side enum classes to the ForgeGradle 5.x runtime.
+    exclude group: "net.minecraftforge", module: "mergetool"
+}
+
 configurations.all {
     resolutionStrategy.force(
         "org.ow2.asm:asm:5.2",
