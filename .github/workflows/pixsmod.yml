@@ -41,6 +41,35 @@ jobs:
         working-directory: pixsmod
         run: gradle --no-daemon --stacktrace clean build
 
+      - name: Boot dedicated server and verify mod initialization
+        working-directory: pixsmod
+        shell: bash
+        run: |
+          mkdir -p run/server
+          printf 'eula=true\\n' > run/server/eula.txt
+          set +e
+          timeout --signal=TERM 180s gradle --no-daemon runServer > server-smoke.log 2>&1
+          status=$?
+          set -e
+          tail -n 120 server-smoke.log
+          if grep -q 'Done (' server-smoke.log; then
+            echo 'Forge dedicated server reached Done: mod initialization passed.'
+            exit 0
+          fi
+          echo "Dedicated server did not reach Done (exit $status)." >&2
+          exit 1
+
+      - name: Upload server smoke logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixsMod-server-smoke-logs
+          path: |
+            pixsmod/server-smoke.log
+            pixsmod/run/server/logs/latest.log
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload compiled mod
         uses: actions/upload-artifact@v4
         with:
