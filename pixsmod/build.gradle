@@ -27,6 +27,19 @@ repositories {
     maven { url = "https://maven.minecraftforge.net/" }
 }
 
+// Forge 1.12.2's ModDiscoverer uses ASM 5.2 and tries to scan every runtime
+// classpath jar. Newer ASM 6.x jars contain module-info.class, which ASM 5.2
+// cannot parse and causes the dedicated server to crash before mod loading.
+configurations.all {
+    resolutionStrategy.force(
+        "org.ow2.asm:asm:5.2",
+        "org.ow2.asm:asm-analysis:5.2",
+        "org.ow2.asm:asm-commons:5.2",
+        "org.ow2.asm:asm-tree:5.2",
+        "org.ow2.asm:asm-util:5.2"
+    )
+}
+
 dependencies {
     minecraft "net.minecraftforge:forge:1.12.2-14.23.5.2860"
 }
