@@ -1,9 +1,9 @@
 package com.pixsmod.world;
 
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.world.MapStorage;
+import net.minecraft.world.storage.MapStorage;
 import net.minecraft.world.World;
-import net.minecraft.world.WorldSavedData;
+import net.minecraft.world.storage.WorldSavedData;
 
 /** Persistent, per-save state for the Earth/Hell breach and staged invasion. */
 public final class InvasionData extends WorldSavedData {
