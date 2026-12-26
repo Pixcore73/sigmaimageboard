@@ -2,6 +2,7 @@ package com.pixsmod.world;
 
 import com.pixsmod.PixsMod;
 import com.pixsmod.entity.EntityArrowStalker;
+import com.pixsmod.entity.EntityHellDemon;
 import com.pixsmod.entity.EntityColoredSilverfish;
 import com.pixsmod.entity.EntityLivingFire;
 import com.pixsmod.entity.EntityMetalMan;
