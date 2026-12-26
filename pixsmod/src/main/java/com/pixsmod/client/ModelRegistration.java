@@ -27,8 +27,8 @@ public final class ModelRegistration {
         register(ModItems.COPPER_NUGGET);
         register(ModItems.SILVER_NUGGET);
         register(ModItems.LEAD_NUGGET);
-        register(ModItems.IRON_NUGGET);
-        register(ModItems.GOLD_NUGGET);
+        registerWithModel(ModItems.IRON_NUGGET, "iron_nugget");
+        registerWithModel(ModItems.GOLD_NUGGET, "gold_nugget");
         register(ModItems.IRON_CHUNK);
         register(Item.getItemFromBlock(ModBlocks.COPPER_ORE));
         register(Item.getItemFromBlock(ModBlocks.SILVER_ORE));
@@ -47,6 +47,12 @@ public final class ModelRegistration {
 
     private static void register(Item item) {
         ResourceLocation id = item.getRegistryName();
+        ModelLoader.setCustomModelResourceLocation(item, 0,
+                new net.minecraft.client.renderer.block.model.ModelResourceLocation(id, "inventory"));
+    }
+
+    private static void registerWithModel(Item item, String modelName) {
+        ResourceLocation id = new ResourceLocation(PixsMod.MODID, modelName);
         ModelLoader.setCustomModelResourceLocation(item, 0,
                 new net.minecraft.client.renderer.block.model.ModelResourceLocation(id, "inventory"));
     }
