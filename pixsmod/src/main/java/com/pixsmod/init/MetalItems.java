@@ -31,12 +31,15 @@ public final class MetalItems {
             EnumHelper.addToolMaterial("PIX_GOLD", 0, 48, 11.0F, 1.0F, 22);
     public static final Item.ToolMaterial IRON_TOOL =
             EnumHelper.addToolMaterial("PIX_IRON", 2, 250, 6.0F, 2.0F, 14);
+    public static final Item.ToolMaterial RUSTED_IRON_TOOL =
+            EnumHelper.addToolMaterial("PIX_RUSTED_IRON", 2, 155, 5.0F, 1.8F, 5);
 
     public static final ItemArmor.ArmorMaterial COPPER_ARMOR = armorMaterial("PIX_COPPER", 15, new int[]{2, 5, 6, 2}, 13);
     public static final ItemArmor.ArmorMaterial SILVER_ARMOR = armorMaterial("PIX_SILVER", 12, new int[]{2, 4, 6, 2}, 20);
     public static final ItemArmor.ArmorMaterial LEAD_ARMOR = armorMaterial("PIX_LEAD", 11, new int[]{3, 5, 5, 2}, 4);
     public static final ItemArmor.ArmorMaterial GOLD_ARMOR = armorMaterial("PIX_GOLD", 8, new int[]{2, 5, 3, 1}, 22);
     public static final ItemArmor.ArmorMaterial IRON_ARMOR = armorMaterial("PIX_IRON", 15, new int[]{2, 5, 6, 2}, 14);
+    public static final ItemArmor.ArmorMaterial RUSTED_IRON_ARMOR = armorMaterial("PIX_RUSTED_IRON", 12, new int[]{2, 4, 5, 1}, 5);
 
     public static final Item COPPER_INGOT = item("copper_ingot");
     public static final Item SILVER_INGOT = item("silver_ingot");
@@ -73,6 +76,11 @@ public final class MetalItems {
     public static final Item IRON_SHOVEL = tool(new ItemSpade(IRON_TOOL), "iron_shovel");
     public static final Item IRON_SWORD = tool(new ItemSword(IRON_TOOL), "iron_sword");
     public static final Item IRON_HOE = tool(new ItemHoe(IRON_TOOL), "iron_hoe");
+    public static final Item RUSTED_IRON_SWORD = tool(new ItemSword(RUSTED_IRON_TOOL), "rusted_iron_sword");
+    public static final ItemArmor RUSTED_IRON_HELMET = armor(RUSTED_IRON_ARMOR, EntityEquipmentSlot.HEAD, "rusted_iron_helmet");
+    public static final ItemArmor RUSTED_IRON_CHESTPLATE = armor(RUSTED_IRON_ARMOR, EntityEquipmentSlot.CHEST, "rusted_iron_chestplate");
+    public static final ItemArmor RUSTED_IRON_LEGGINGS = armor(RUSTED_IRON_ARMOR, EntityEquipmentSlot.LEGS, "rusted_iron_leggings");
+    public static final ItemArmor RUSTED_IRON_BOOTS = armor(RUSTED_IRON_ARMOR, EntityEquipmentSlot.FEET, "rusted_iron_boots");
 
     private static final List<Item> ITEMS = new ArrayList<Item>();
 
@@ -83,7 +91,9 @@ public final class MetalItems {
                 SILVER_PICKAXE, SILVER_AXE, SILVER_SHOVEL, SILVER_SWORD, SILVER_HOE,
                 LEAD_PICKAXE, LEAD_AXE, LEAD_SHOVEL, LEAD_SWORD, LEAD_HOE,
                 GOLD_PICKAXE, GOLD_AXE, GOLD_SHOVEL, GOLD_SWORD, GOLD_HOE,
-                IRON_PICKAXE, IRON_AXE, IRON_SHOVEL, IRON_SWORD, IRON_HOE);
+                IRON_PICKAXE, IRON_AXE, IRON_SHOVEL, IRON_SWORD, IRON_HOE,
+                RUSTED_IRON_SWORD, RUSTED_IRON_HELMET, RUSTED_IRON_CHESTPLATE,
+                RUSTED_IRON_LEGGINGS, RUSTED_IRON_BOOTS);
         addArmorSet("copper", COPPER_ARMOR);
         addArmorSet("silver", SILVER_ARMOR);
         addArmorSet("lead", LEAD_ARMOR);
@@ -111,6 +121,14 @@ public final class MetalItems {
         result.setRegistryName(name);
         result.setTranslationKey("pixsmod:" + name);
         result.setCreativeTab(net.minecraft.creativetab.CreativeTabs.TOOLS);
+        return result;
+    }
+
+    private static ItemArmor armor(ItemArmor.ArmorMaterial material, EntityEquipmentSlot slot, String name) {
+        ItemArmor result = new ItemArmor(material, 0, slot);
+        result.setRegistryName(name);
+        result.setTranslationKey("pixsmod:" + name);
+        result.setCreativeTab(net.minecraft.creativetab.CreativeTabs.COMBAT);
         return result;
     }
 
@@ -159,6 +177,14 @@ public final class MetalItems {
                 new ItemStack(sword), "M", "M", "S", 'M', ingot, 'S', Items.STICK);
         GameRegistry.addShapedRecipe(PixsMod.id(metal + "_hoe"), null,
                 new ItemStack(hoe), "MM", " S", " S", 'M', ingot, 'S', Items.STICK);
+        GameRegistry.addShapedRecipe(PixsMod.id(metal + "_helmet"), null,
+                new ItemStack(getArmor(metal, EntityEquipmentSlot.HEAD)), "MMM", "M M", 'M', ingot);
+        GameRegistry.addShapedRecipe(PixsMod.id(metal + "_chestplate"), null,
+                new ItemStack(getArmor(metal, EntityEquipmentSlot.CHEST)), "M M", "MMM", "MMM", 'M', ingot);
+        GameRegistry.addShapedRecipe(PixsMod.id(metal + "_leggings"), null,
+                new ItemStack(getArmor(metal, EntityEquipmentSlot.LEGS)), "MMM", "M M", "M M", 'M', ingot);
+        GameRegistry.addShapedRecipe(PixsMod.id(metal + "_boots"), null,
+                new ItemStack(getArmor(metal, EntityEquipmentSlot.FEET)), "M M", "M M", 'M', ingot);
     }
 
     private static Item nuggetFor(String metal) {
