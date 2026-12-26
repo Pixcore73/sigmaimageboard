@@ -42,6 +42,7 @@ minecraft {
         }
         server {
             workingDirectory file("./run/server")
+            args "--nogui"
             mods {
                 pixsmod { source sourceSets.main }
             }
