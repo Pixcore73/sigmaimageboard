@@ -48,8 +48,8 @@ public final class MetalItems {
     public static final Item COPPER_INGOT = item("copper_ingot");
     public static final Item SILVER_INGOT = item("silver_ingot");
     public static final Item LEAD_INGOT = item("lead_ingot");
-    public static final Item GOLD_INGOT = item("gold_ingot");
-    public static final Item IRON_INGOT = item("iron_ingot");
+    public static final Item GOLD_INGOT = Items.GOLD_INGOT;
+    public static final Item IRON_INGOT = Items.IRON_INGOT;
 
     public static final Item COPPER_PICKAXE = tool(new ItemMetalPickaxe(COPPER_TOOL), "copper_pickaxe");
     public static final Item COPPER_AXE = tool(new ItemMetalAxe(COPPER_TOOL, 7.0F, -3.0F), "copper_axe");
@@ -90,7 +90,7 @@ public final class MetalItems {
 
     static {
         Collections.addAll(ITEMS,
-                COPPER_INGOT, SILVER_INGOT, LEAD_INGOT, GOLD_INGOT, IRON_INGOT,
+                COPPER_INGOT, SILVER_INGOT, LEAD_INGOT,
                 COPPER_PICKAXE, COPPER_AXE, COPPER_SHOVEL, COPPER_SWORD, COPPER_HOE,
                 SILVER_PICKAXE, SILVER_AXE, SILVER_SHOVEL, SILVER_SWORD, SILVER_HOE,
                 LEAD_PICKAXE, LEAD_AXE, LEAD_SHOVEL, LEAD_SWORD, LEAD_HOE,
