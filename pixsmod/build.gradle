@@ -25,6 +25,7 @@ compileJava {
 
 repositories {
     maven { url = "https://maven.minecraftforge.net/" }
+    maven { url = "https://jitpack.io" }
 }
 
 // Forge 1.12.2's ModDiscoverer uses ASM 5.2 and tries to scan every runtime
@@ -42,6 +43,9 @@ configurations.all {
 
 dependencies {
     minecraft "net.minecraftforge:forge:1.12.2-14.23.5.2860"
+    // Dev-only workaround for ForgeGradle 5.x adding Side.BUKKIT to the 1.12.2
+    // development runtime. This stays out of the distributable PixsMod JAR.
+    runtimeOnly "com.github.RedServer:ForgeSideFix:1.12.2-1.0"
 }
 
 minecraft {
