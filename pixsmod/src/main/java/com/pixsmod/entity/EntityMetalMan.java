@@ -91,7 +91,8 @@ public final class EntityMetalMan extends EntityMob {
         if (source.getTrueSource() instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer) source.getTrueSource();
             ItemStack held = player.getHeldItemMainhand();
-            if (held.isEmpty() || held.getItem().getToolClasses(held).isEmpty()) amount *= 0.35F;
+            if (held.isEmpty() || held.getItem().getRegistryName() == null ||
+                    !held.getItem().getRegistryName().toString().startsWith("pixsmod:")) amount *= 0.35F;
         }
         return super.attackEntityFrom(source, amount);
     }
@@ -127,6 +128,7 @@ public final class EntityMetalMan extends EntityMob {
 
         Material material = state.getMaterial();
         boolean stone = material == Material.ROCK;
+        if (state.getBlock() instanceof com.pixsmod.blocks.BlockMineableBedrock) return;
         int variant = getMetalVariant();
         boolean canBreak = material == Material.WOOD || material == Material.GROUND ||
                 material == Material.GRASS || material == Material.SAND || material == Material.CLAY;
