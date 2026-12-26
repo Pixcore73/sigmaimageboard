@@ -1,6 +1,8 @@
 package com.pixsmod.init;
 
-import com.pixsmod.PixsMod;\nimport com.pixsmod.items.ItemMetalPickaxe;\nimport com.pixsmod.items.ItemMetalAxe;
+import com.pixsmod.PixsMod;
+import com.pixsmod.items.ItemMetalPickaxe;
+import com.pixsmod.items.ItemMetalAxe;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
