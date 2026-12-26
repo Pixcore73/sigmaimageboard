@@ -9,6 +9,7 @@ import com.pixsmod.world.ModWorldGen;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
@@ -30,7 +31,7 @@ public final class PixsMod {
         HellDimension.register();
         EntityRegistration.register();
         MinecraftForge.EVENT_BUS.register(new com.pixsmod.events.SurvivalRules());
-        MinecraftForge.EVENT_BUS.register(new HellEvents());
+        proxy.preInit();
         GameRegistry.registerWorldGenerator(new ModWorldGen(), 20);
     }
 
