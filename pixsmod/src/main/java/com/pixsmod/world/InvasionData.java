@@ -54,6 +54,7 @@ public final class InvasionData extends WorldSavedData {
         if (!hellConnected) {
             hellConnected = true;
             connectedAt = worldTime;
+            nextPrizeAt = worldTime + 7200000L;
             markDirty();
         }
     }
