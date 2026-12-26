@@ -61,8 +61,12 @@ public final class InvasionController {
     private static void trySpawnInvader(World world, InvasionData data, int stage) {
         EntityPlayer player = randomPlayer(world);
         if (player == null) return;
-        if (world.getEntitiesWithinAABB(net.minecraft.entity.monster.IMob.class,
-                player.getEntityBoundingBox().grow(72.0D)).size() >= 7) return;
+        int nearbyHostiles = 0;
+        for (net.minecraft.entity.Entity entity : world.getEntitiesWithinAABB(net.minecraft.entity.Entity.class,
+                player.getEntityBoundingBox().grow(72.0D))) {
+            if (entity instanceof net.minecraft.entity.monster.IMob) nearbyHostiles++;
+        }
+        if (nearbyHostiles >= 7) return;
 
         double chance = 0.08D * data.getDemonSpawnMultiplier();
         int x = (int)player.posX + world.rand.nextInt(49) - 24;
