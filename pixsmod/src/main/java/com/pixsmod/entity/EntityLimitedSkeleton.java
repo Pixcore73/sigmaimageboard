@@ -21,7 +21,7 @@ public final class EntityLimitedSkeleton extends EntitySkeleton {
     }
 
     @Override
-    protected void attackEntityWithRangedAttack(EntityLivingBase target, float distanceFactor) {
+    public void attackEntityWithRangedAttack(EntityLivingBase target, float distanceFactor) {
         if (target == null) return;
         if (this.arrows <= 0 || this.getDistance(target) <= 2.15F) {
             this.setSwingingArms(true);
