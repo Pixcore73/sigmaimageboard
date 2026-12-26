@@ -22,6 +22,8 @@ public final class ModItems {
     public static final Item LEAD_NUGGET = nugget("lead");
     public static final Item IRON_NUGGET = nugget("iron");
     public static final Item GOLD_NUGGET = nugget("gold");
+    public static final Item IRON_CHUNK = new Item();
+    static { IRON_CHUNK.setRegistryName("iron_chunk"); IRON_CHUNK.setTranslationKey("pixsmod:iron_chunk"); IRON_CHUNK.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MATERIALS); }
 
     private static Item nugget(String metal) {
         Item item = new Item();
@@ -36,7 +38,7 @@ public final class ModItems {
     public static void registerItems(RegistryEvent.Register<Item> event) {
         event.getRegistry().registerAll(MEDIUM_COPPER, MEDIUM_SILVER, MEDIUM_LEAD,
                 MEDIUM_IRON, MEDIUM_GOLD, COPPER_NUGGET, SILVER_NUGGET,
-                LEAD_NUGGET, IRON_NUGGET, GOLD_NUGGET);
+                LEAD_NUGGET, IRON_NUGGET, GOLD_NUGGET, IRON_CHUNK);
         event.getRegistry().registerAll(MetalItems.all().toArray(new Item[0]));
     }
 
@@ -47,5 +49,6 @@ public final class ModItems {
         GameRegistry.addSmelting(MEDIUM_IRON, new ItemStack(IRON_NUGGET, 4), 0.1F);
         GameRegistry.addSmelting(MEDIUM_GOLD, new ItemStack(GOLD_NUGGET, 4), 0.1F);
         MetalItems.registerRecipes();
+        GameRegistry.addSmelting(IRON_CHUNK, new ItemStack(MetalItems.IRON_INGOT), 0.35F);
     }
 }
