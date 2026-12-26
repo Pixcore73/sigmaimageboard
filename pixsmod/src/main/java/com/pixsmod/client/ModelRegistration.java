@@ -32,7 +32,7 @@ public final class ModelRegistration {
         register(Item.getItemFromBlock(ModBlocks.SILVER_ORE));
         register(Item.getItemFromBlock(ModBlocks.LEAD_ORE));
         register(Item.getItemFromBlock(ModBlocks.IRON_ORE));
-        register(Item.getItemFromBlock(ModBlocks.GOLD_ORE));\n        for (Item item : MetalItems.all()) register(item);
+        register(Item.getItemFromBlock(ModBlocks.GOLD_ORE));\n        register(Item.getItemFromBlock(ModBlocks.MINEABLE_BEDROCK));\n        register(Item.getItemFromBlock(ModBlocks.SULFUR));\n        for (Item item : MetalItems.all()) register(item);
     }
 
     private static void register(Item item) {
