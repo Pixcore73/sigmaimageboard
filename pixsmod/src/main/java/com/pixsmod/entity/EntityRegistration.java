@@ -22,6 +22,10 @@ public final class EntityRegistration {
         register(6, "pearler", EntityPearler.class, 64, 3, true);
         register(7, "prize_slime", EntityPrizeSlime.class, 64, 3, true);
         register(8, "colored_silverfish", EntityColoredSilverfish.class, 48, 3, true);
+        register(9, "hell_demon", EntityHellDemon.class, 64, 3, true);
+
+        net.minecraft.init.Biomes.HELL.getSpawnableList(EnumCreatureType.MONSTER)
+                .add(new Biome.SpawnListEntry(EntityHellDemon.class, 7, 1, 2));
 
         for (Biome biome : Biome.REGISTRY) {
             if (biome == null) continue;
