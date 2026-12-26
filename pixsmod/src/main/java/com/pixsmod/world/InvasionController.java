@@ -83,10 +83,11 @@ public final class InvasionController {
             else if (roll < 75) invader = new EntityLivingFire(world);
             else invader = new EntityMetalMan(world);
         } else {
-            if (roll < 35) invader = new EntityArrowStalker(world);
-            else if (roll < 65) invader = new EntityLivingFire(world);
-            else if (roll < 90) invader = new EntityMetalMan(world);
-            else invader = new EntityPearler(world);
+            if (roll < 34) invader = new EntityArrowStalker(world);
+            else if (roll < 62) invader = new EntityLivingFire(world);
+            else if (roll < 86) invader = new EntityMetalMan(world);
+            else if (roll < 98) invader = new EntityPearler(world);
+            else invader = new net.minecraft.entity.monster.EntityBlaze(world);
         }
         placeAround(world, player, invader, 18, 34, invader instanceof EntityArrowStalker);
     }
