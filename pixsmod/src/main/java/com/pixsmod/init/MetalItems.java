@@ -49,32 +49,32 @@ public final class MetalItems {
     public static final Item GOLD_INGOT = item("gold_ingot");
     public static final Item IRON_INGOT = item("iron_ingot");
 
-    public static final Item COPPER_PICKAXE = tool(new ItemPickaxe(COPPER_TOOL), "copper_pickaxe");
-    public static final Item COPPER_AXE = tool(new ItemAxe(COPPER_TOOL, 7.0F, -3.0F), "copper_axe");
+    public static final Item COPPER_PICKAXE = tool(new ItemMetalPickaxe(COPPER_TOOL), "copper_pickaxe");
+    public static final Item COPPER_AXE = tool(new ItemMetalAxe(COPPER_TOOL, 7.0F, -3.0F), "copper_axe");
     public static final Item COPPER_SHOVEL = tool(new ItemSpade(COPPER_TOOL), "copper_shovel");
     public static final Item COPPER_SWORD = tool(new ItemSword(COPPER_TOOL), "copper_sword");
     public static final Item COPPER_HOE = tool(new ItemHoe(COPPER_TOOL), "copper_hoe");
 
-    public static final Item SILVER_PICKAXE = tool(new ItemPickaxe(SILVER_TOOL), "silver_pickaxe");
-    public static final Item SILVER_AXE = tool(new ItemAxe(SILVER_TOOL, 7.5F, -3.0F), "silver_axe");
+    public static final Item SILVER_PICKAXE = tool(new ItemMetalPickaxe(SILVER_TOOL), "silver_pickaxe");
+    public static final Item SILVER_AXE = tool(new ItemMetalAxe(SILVER_TOOL, 7.5F, -3.0F), "silver_axe");
     public static final Item SILVER_SHOVEL = tool(new ItemSpade(SILVER_TOOL), "silver_shovel");
     public static final Item SILVER_SWORD = tool(new ItemSword(SILVER_TOOL), "silver_sword");
     public static final Item SILVER_HOE = tool(new ItemHoe(SILVER_TOOL), "silver_hoe");
 
-    public static final Item LEAD_PICKAXE = tool(new ItemPickaxe(LEAD_TOOL), "lead_pickaxe");
-    public static final Item LEAD_AXE = tool(new ItemAxe(LEAD_TOOL, 5.0F, -3.2F), "lead_axe");
+    public static final Item LEAD_PICKAXE = tool(new ItemMetalPickaxe(LEAD_TOOL), "lead_pickaxe");
+    public static final Item LEAD_AXE = tool(new ItemMetalAxe(LEAD_TOOL, 5.0F, -3.2F), "lead_axe");
     public static final Item LEAD_SHOVEL = tool(new ItemSpade(LEAD_TOOL), "lead_shovel");
     public static final Item LEAD_SWORD = tool(new ItemSword(LEAD_TOOL), "lead_sword");
     public static final Item LEAD_HOE = tool(new ItemHoe(LEAD_TOOL), "lead_hoe");
 
-    public static final Item GOLD_PICKAXE = tool(new ItemPickaxe(GOLD_TOOL), "gold_pickaxe");
-    public static final Item GOLD_AXE = tool(new ItemAxe(GOLD_TOOL, 7.0F, -3.0F), "gold_axe");
+    public static final Item GOLD_PICKAXE = tool(new ItemMetalPickaxe(GOLD_TOOL), "gold_pickaxe");
+    public static final Item GOLD_AXE = tool(new ItemMetalAxe(GOLD_TOOL, 7.0F, -3.0F), "gold_axe");
     public static final Item GOLD_SHOVEL = tool(new ItemSpade(GOLD_TOOL), "gold_shovel");
     public static final Item GOLD_SWORD = tool(new ItemSword(GOLD_TOOL), "gold_sword");
     public static final Item GOLD_HOE = tool(new ItemHoe(GOLD_TOOL), "gold_hoe");
 
-    public static final Item IRON_PICKAXE = tool(new ItemPickaxe(IRON_TOOL), "iron_pickaxe");
-    public static final Item IRON_AXE = tool(new ItemAxe(IRON_TOOL, 7.0F, -3.0F), "iron_axe");
+    public static final Item IRON_PICKAXE = tool(new ItemMetalPickaxe(IRON_TOOL), "iron_pickaxe");
+    public static final Item IRON_AXE = tool(new ItemMetalAxe(IRON_TOOL, 7.0F, -3.0F), "iron_axe");
     public static final Item IRON_SHOVEL = tool(new ItemSpade(IRON_TOOL), "iron_shovel");
     public static final Item IRON_SWORD = tool(new ItemSword(IRON_TOOL), "iron_sword");
     public static final Item IRON_HOE = tool(new ItemHoe(IRON_TOOL), "iron_hoe");
