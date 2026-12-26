@@ -49,7 +49,7 @@ public final class HellEvents {
     public static void onBedrockBreak(BlockEvent.BreakEvent event) {
         World world = event.getWorld();
         if (world.isRemote || !(event.getState().getBlock() instanceof BlockMineableBedrock)) return;
-        EntityPlayer player = event.getPlayer();
+        EntityPlayer player = event.player;
         if (!(player instanceof EntityPlayerMP)) return;
         EntityPlayerMP serverPlayer = (EntityPlayerMP) player;
         int dimension = world.provider.getDimension();
@@ -75,8 +75,8 @@ public final class HellEvents {
 
     @SubscribeEvent
     public static void onRespawn(PlayerRespawnEvent event) {
-        if (event.getPlayer().world.isRemote || !(event.getPlayer() instanceof EntityPlayerMP)) return;
-        EntityPlayerMP player = (EntityPlayerMP) event.getPlayer();
+        if (event.player.world.isRemote || !(event.player instanceof EntityPlayerMP)) return;
+        EntityPlayerMP player = (EntityPlayerMP) event.player;
         DimensionManager.initDimension(HellDimension.ID);
         WorldServer hell = player.getServer().getWorld(HellDimension.ID);
         WorldServer overworld = player.getServer().getWorld(0);
