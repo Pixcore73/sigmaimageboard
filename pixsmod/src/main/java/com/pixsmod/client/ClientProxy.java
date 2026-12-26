@@ -37,6 +37,13 @@ public final class ClientProxy extends CommonProxy {
                     }
                 });
 
+        RenderingRegistry.registerEntityRenderingHandler(EntityHellDemon.class, manager ->
+                new RenderBiped<EntityHellDemon>(manager, new ModelZombie(), 0.4F) {
+                    @Override protected ResourceLocation getEntityTexture(EntityHellDemon entity) {
+                        return texture("entity/hell_demon");
+                    }
+                });
+
         RenderingRegistry.registerEntityRenderingHandler(EntityArrowStalker.class, manager ->
                 new RenderLiving<EntityArrowStalker>(manager, new ModelArrowStalker(), 0.2F) {
                     @Override protected ResourceLocation getEntityTexture(EntityArrowStalker entity) {
