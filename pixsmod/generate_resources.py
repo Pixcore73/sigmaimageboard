@@ -163,7 +163,7 @@ def texture_entities():
     }
     entity_dir = ASSET / "textures/entity"
     for i, (name, color) in enumerate(entity_colors.items()):
-        write_png(entity_dir / (name + ".png"), entity_texture(color, 1200 + i))
+        write_png(entity_dir / (name + ".png"), entity_texture(color, 1200 + i, 64, 32 if name == "prize_slime" else 64), 64, 32 if name == "prize_slime" else 64)
     write_png(entity_dir / "red_fish.png", entity_texture((188, 42, 35), 1310, 64, 32))
     write_png(entity_dir / "brown_fish.png", entity_texture((116, 71, 39), 1311, 64, 32))
     write_png(entity_dir / "arrow_stalker.png", entity_texture((115, 83, 49), 1312, 32, 16))
@@ -172,11 +172,11 @@ def texture_entities():
 def texture_armor(metals):
     armor_dir = ASSET / "textures/models/armor"
     for i, (metal, color) in enumerate(metals.items()):
-        write_png(armor_dir / (metal + "_layer_1.png"), armor_layer(color, 1400 + i))
-        write_png(armor_dir / (metal + "_layer_2.png"), armor_layer(color, 1500 + i, True))
+        write_png(armor_dir / (metal + "_layer_1.png"), armor_layer(color, 1400 + i), 64, 32)
+        write_png(armor_dir / (metal + "_layer_2.png"), armor_layer(color, 1500 + i, True), 64, 32)
     rust = (120, 74, 53)
-    write_png(armor_dir / "rusted_iron_layer_1.png", armor_layer(rust, 1501))
-    write_png(armor_dir / "rusted_iron_layer_2.png", armor_layer(rust, 1502, True))
+    write_png(armor_dir / "rusted_iron_layer_1.png", armor_layer(rust, 1501), 64, 32)
+    write_png(armor_dir / "rusted_iron_layer_2.png", armor_layer(rust, 1502, True), 64, 32)
 
 
 def texture_hell_blocks():
@@ -298,6 +298,13 @@ def main():
 
     texture_entities()
     texture_armor(metals)
+    iron_chunk_rgb = metals["iron"]
+    write_png(ASSET / "textures/items/iron_chunk.png", nugget_texture(iron_chunk_rgb, 1999))
+    model(ASSET / "models/item/iron_chunk.json", {
+        "parent": "item/generated",
+        "textures": {"layer0": "pixsmod:items/iron_chunk"}
+    })
+    lang["item.iron_chunk.name"] = "Iron Chunk"
     texture_hell_blocks()
     register_hell_block_models(lang)
 
