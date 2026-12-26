@@ -26,7 +26,7 @@ public final class ModItems {
     private static Item nugget(String metal) {
         Item item = new Item();
         item.setRegistryName(metal + "_nugget");
-        item.setUnlocalizedName(metal + "_nugget");
+        item.setTranslationKey("pixsmod:" + metal + "_nugget");
         return item;
     }
 
