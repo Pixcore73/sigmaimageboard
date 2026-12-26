@@ -43,9 +43,14 @@ public final class InvasionController {
 
     private static void trySpawnPrizeSlime(World world, InvasionData data, long now) {
         if (now < data.getNextPrizeAt()) return;
-        List<EntityPrizeSlime> nearby = world.getEntitiesWithinAABB(EntityPrizeSlime.class,
-                new net.minecraft.util.math.AxisAlignedBB(-30000000, 0, -30000000, 30000000, 256, 30000000));
-        if (!nearby.isEmpty()) {
+        boolean nearbyPrize = false;
+        for (net.minecraft.entity.Entity loaded : world.loadedEntityList) {
+            if (loaded instanceof EntityPrizeSlime && !loaded.isDead) {
+                nearbyPrize = true;
+                break;
+            }
+        }
+        if (nearbyPrize) {
             data.setNextPrizeAt(now + 24000L);
             return;
         }
