@@ -75,6 +75,38 @@ jobs:
           echo "Dedicated server did not reach Done (exit $status)." >&2
           exit 1
 
+      - name: Boot Forge client and verify renderer/resource initialization
+        working-directory: pixsmod
+        shell: bash
+        run: |
+          if ! command -v xvfb-run >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb libgl1-mesa-dri
+          fi
+          set +e
+          timeout --signal=TERM 150s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 gradle --no-daemon runClient > client-smoke.log 2>&1
+          status=$?
+          set -e
+          tail -n 160 client-smoke.log
+          if ! grep -Eqi 'Sound engine started|Created: .*textures/atlas/blocks' client-smoke.log; then
+            echo "Forge client did not initialize its game resources (exit $status)." >&2
+            exit 1
+          fi
+          if grep -Eqi 'Unable to load model.*pixsmod|Unable to load texture.*pixsmod|Missing texture.*pixsmod|Unable to resolve texture.*pixsmod' client-smoke.log; then
+            echo "PixsMod client reported missing model or texture assets." >&2
+            exit 1
+          fi
+          echo "Forge client reached resource initialization; no missing PixsMod model/texture references were logged."
+
+      - name: Upload client smoke logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixsMod-client-smoke-logs
+          path: pixsmod/client-smoke.log
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload server smoke logs
         if: always()
         uses: actions/upload-artifact@v4
