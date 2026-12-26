@@ -13,7 +13,7 @@ public final class BlockOreDeposit extends Block {
         super(Material.ROCK);
         this.drop = drop;
         setRegistryName(metal + "_ore");
-        setUnlocalizedName(metal + "_ore");
+        setTranslationKey("pixsmod:" + metal + "_ore");
         setHardness(hardness);
         setResistance(3.0F);
         setHarvestLevel("pickaxe", harvestLevel);
