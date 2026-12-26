@@ -17,7 +17,7 @@ public final class BlockSulfurFire extends Block {
         super(Material.FIRE);
         setRegistryName("sulfur_fire");
         setTranslationKey("pixsmod:sulfur_fire");
-        setLightLevel(0.025F);
+        setLightLevel(0.10F);
         setHardness(0.0F);
         setResistance(0.0F);
         setTickRandomly(true);
@@ -35,7 +35,7 @@ public final class BlockSulfurFire extends Block {
 
     @Override
     public void updateTick(World world, BlockPos pos, IBlockState state, Random random) {
-        if (world.isAirBlock(pos.down()) || random.nextInt(8) == 0) {
+        if (world.isAirBlock(pos.down())) {
             world.setBlockToAir(pos);
         }
     }
