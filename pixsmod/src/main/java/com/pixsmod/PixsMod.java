@@ -24,6 +24,9 @@ public final class PixsMod {
     @Mod.Instance(MODID)
     public static PixsMod instance;
 
+    @SidedProxy(clientSide = "com.pixsmod.client.ClientProxy", serverSide = "com.pixsmod.CommonProxy")
+    public static com.pixsmod.CommonProxy proxy;
+
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         ModItems.register();
