@@ -117,9 +117,26 @@ def main():
         if not (root / relative).is_file():
             raise SystemExit("Missing required asset: " + relative)
 
-    if not (root / "lang/en_us.lang").is_file():
+    lang_path = root / "lang/en_us.lang"
+    if not lang_path.is_file():
         raise SystemExit("Missing English language file.")
-    print("Verified {} PNG textures and {} block/item models.".format(len(pngs), checked_models))
+    lang = {}
+    for line in lang_path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        lang[key] = value
+
+    for path in sorted((root / "models/item").glob("*.json")):
+        name = path.stem
+        if (root / "blockstates" / (name + ".json")).is_file():
+            key = "tile.pixsmod:" + name + ".name"
+        else:
+            key = "item.pixsmod:" + name + ".name"
+        if key not in lang or not lang[key].strip():
+            raise SystemExit("Missing English display name {} for {}".format(key, path))
+
+    print("Verified {} PNG textures, {} block/item models, and all English item/block display names.".format(len(pngs), checked_models))
     print("All generated PNG CRCs, dimensions, model texture references and required mob/armor assets are valid.")
 
 
