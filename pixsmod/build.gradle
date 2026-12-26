@@ -78,3 +78,19 @@ processResources {
 sourceSets.all {
     output.resourcesDir = output.classesDirs.getFiles().iterator().next()
 }
+
+tasks.register("stageDevRuntimeMods") {
+    doLast {
+        def sideFixJars = configurations.runtimeClasspath.files.findAll {
+            it.name.toLowerCase().contains("forgesidefix")
+        }
+        if (sideFixJars.size() != 1) {
+            throw new GradleException("Expected exactly one ForgeSideFix runtime jar, found: " + sideFixJars)
+        }
+        copy {
+            from sideFixJars
+            into file("run/server/mods")
+        }
+        println("Staged ForgeSideFix: " + sideFixJars.first().absolutePath)
+    }
+}
