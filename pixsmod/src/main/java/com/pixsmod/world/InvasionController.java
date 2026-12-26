@@ -110,11 +110,17 @@ public final class InvasionController {
             double distance = minDistance + world.rand.nextDouble() * (maxDistance - minDistance);
             int x = (int)Math.floor(player.posX + Math.cos(angle) * distance);
             int z = (int)Math.floor(player.posZ + Math.sin(angle) * distance);
-            BlockPos pos = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+            BlockPos pos;
+            if (mustBeDark) {
+                int y = Math.max(8, (int)player.posY - 5 - world.rand.nextInt(30));
+                pos = new BlockPos(x, y, z);
+                if (world.getLightFromNeighbors(pos) != 0) continue;
+            } else {
+                pos = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+            }
             IBlockState floor = world.getBlockState(pos.down());
             if (!floor.isSideSolid(world, pos.down(), net.minecraft.util.EnumFacing.UP)) continue;
             if (!world.isAirBlock(pos) || !world.isAirBlock(pos.up())) continue;
-            if (mustBeDark && world.getLightFromNeighbors(pos) > 0) continue;
             entity.setLocationAndAngles(x + 0.5D, pos.getY(), z + 0.5D, world.rand.nextFloat() * 360.0F, 0.0F);
             if (entity instanceof EntityColoredSilverfish) {
                 ((EntityColoredSilverfish) entity).setVariant(world.rand.nextBoolean() ? 1 : 2);
