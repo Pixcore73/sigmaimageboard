@@ -2,6 +2,9 @@ package com.pixsmod.entity;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.inventory.EntityEquipmentSlot;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraft.entity.ai.EntityAIAttackMelee;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIWander;
@@ -19,6 +22,7 @@ public final class EntityPearler extends EntityMob {
         super(world);
         this.setSize(0.7F, 1.9F);
         this.isImmuneToFire = true;
+        this.setItemStackToSlot(EntityEquipmentSlot.MAINHAND, new ItemStack(Items.ENDER_PEARL));
     }
 
     @Override
