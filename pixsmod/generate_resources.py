@@ -117,13 +117,18 @@ def entity_texture(rgb, seed, width=64, height=64):
             px = tuple(max(0, min(255, int(channel * shade) + noise)) for channel in rgb) + (255,)
             row.append(px)
         rows.append(row)
-    # A restrained visor/face motif, kept within the front-head UV region.
-    for y in range(min(8, height)):
-        for x in range(min(8, width)):
-            if y in (2, 6) or x in (0, 7):
-                rows[y][x] = (35, 36, 39, 255)
-            elif y in (3, 4) and x in (2, 5):
-                rows[y][x] = (220, 225, 226, 255)
+    # 64x64 biped skin: a recessed faceplate on the actual front-head UV island.
+    if width >= 64 and height >= 64:
+        for y in range(8, 16):
+            for x in range(8, 16):
+                if x in (8, 15) or y in (8, 15):
+                    rows[y][x] = (34, 36, 40, 255)
+                elif (x, y) in ((10, 11), (13, 11)):
+                    rows[y][x] = (225, 231, 232, 255)
+                elif y == 13 and x in (10, 11, 12, 13):
+                    rows[y][x] = (48, 52, 57, 255)
+                elif y in (9, 14):
+                    rows[y][x] = tuple(max(0, min(255, int(v * 0.78))) for v in rgb) + (255,)
     return rows
 
 
@@ -184,16 +189,37 @@ def texture_hell_blocks():
     bedrock = []
     sulfur = []
     fire = []
+    rng = random.Random(1901)
     for y in range(16):
         rb, rs, rf = [], [], []
         for x in range(16):
             n = (x * 7 + y * 11) % 23
             rb.append((38 + n, 35 + n, 34 + n, 255))
-            s = 95 + ((x * 13 + y * 5) % 70)
-            rs.append((min(255, s + 45), min(255, s + 25), max(0, s - 50), 255))
-            # cold blue flame palette
-            f = 70 + ((x * 9 + y * 15) % 100)
-            rf.append((max(0, f - 45), max(0, f - 10), min(255, f + 80), 230))
+
+            # Small irregular cobble cells, colored as yellow sulfur stone.
+            lx, ly = x % 4, y % 4
+            cell = (x // 4) + (y // 4) * 4
+            base = 116 + (cell * 17 % 43)
+            if lx == 0 or ly == 0:
+                base -= 35
+            elif lx == 1 or ly == 1:
+                base += 11
+            base += rng.choice((-8, -3, 0, 4, 8))
+            rs.append((min(255, base + 58), min(255, base + 38), max(0, base - 35), 255))
+
+            # Transparent, jagged blue flame silhouette for the crossed fire model.
+            center = 7.5 + math.sin(y * 0.53) * 1.65
+            width = 2.0 + max(0.0, (y - 2) * 0.22)
+            tongue = (x * 5 + y * 3) % 7
+            top_edge = 15 - (6 + int(3.5 * math.sin(x * 0.72 + 0.4)) + tongue // 4)
+            inside = abs(x - center) <= width and y >= max(1, top_edge)
+            if inside:
+                f = 105 + ((x * 9 + y * 15) % 90)
+                edge = abs(x - center) >= width - 0.7
+                rf.append((max(0, f - 70), max(0, f - (30 if edge else 5)),
+                           min(255, f + (85 if not edge else 48)), 220 if edge else 245))
+            else:
+                rf.append((0, 0, 0, 0))
         bedrock.append(rb)
         sulfur.append(rs)
         fire.append(rf)
