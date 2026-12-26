@@ -159,6 +159,7 @@ def texture_entities():
         "metal_man_iron": (116, 123, 130),
         "living_fire": (26, 27, 38),
         "pearler": (37, 24, 49),
+        "hell_demon": (21, 14, 29),
         "prize_slime": (45, 102, 225),
     }
     entity_dir = ASSET / "textures/entity"
