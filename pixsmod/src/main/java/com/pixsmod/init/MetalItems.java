@@ -107,7 +107,7 @@ public final class MetalItems {
 
     private static ItemArmor.ArmorMaterial armorMaterial(String name, int durability,
                                                           int[] reduction, int enchantability) {
-        return EnumHelper.addArmorMaterial(name, "pixsmod:" + name.toLowerCase(), durability,
+        return EnumHelper.addArmorMaterial(name, "pixsmod:" + name.replace("PIX_", "").toLowerCase(), durability,
                 reduction, enchantability, net.minecraft.init.SoundEvents.ITEM_ARMOR_EQUIP_IRON, 0.0F);
     }
 
