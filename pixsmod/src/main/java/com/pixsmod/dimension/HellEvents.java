@@ -87,12 +87,25 @@ public final class HellEvents {
         double distance = hell.rand.nextDouble() * 2000.0D;
         int x = spawn.getX() + (int)(Math.cos(angle) * distance);
         int z = spawn.getZ() + (int)(Math.sin(angle) * distance);
-        BlockPos floor = hell.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
-        double y = floor.getY() + 1;
+        double y = 48 + hell.rand.nextInt(32);
+        prepareRespawnPocket(hell, x, (int)y, z);
         if (player.dimension == HellDimension.ID) {
             player.setPositionAndUpdate(x + 0.5D, y, z + 0.5D);
         } else {
             player.changeDimension(HellDimension.ID, new HellTeleporter(hell, x, y, z));
+        }
+    }
+
+    private static void prepareRespawnPocket(WorldServer world, int x, int y, int z) {
+        // A stable 3x3 netherrack footing prevents lava/void spawns but leaves the player
+        // enclosed by the natural Hell cave system rather than handing out an escape portal.
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                BlockPos floor = new BlockPos(x + dx, y - 1, z + dz);
+                world.setBlockState(floor, Blocks.NETHERRACK.getDefaultState(), 2);
+                world.setBlockToAir(floor.up());
+                world.setBlockToAir(floor.up(2));
+            }
         }
     }
 }
