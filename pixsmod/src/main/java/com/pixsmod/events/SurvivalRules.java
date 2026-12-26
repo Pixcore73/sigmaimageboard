@@ -132,7 +132,7 @@ public final class SurvivalRules {
         int ticks = tag.getInteger(BREAK_TICKS) + 2;
         tag.setInteger(BREAK_TICKS, ticks);
 
-        int required = door ? 1200 : wood ? 2400 : 60;
+        int required = (door || wood) ? 2400 : 60;
         if (ticks >= required && zombie.world.getBlockState(pos).getBlock() == block) {
             zombie.world.destroyBlock(pos, true);
             clearBreakProgress(tag);
