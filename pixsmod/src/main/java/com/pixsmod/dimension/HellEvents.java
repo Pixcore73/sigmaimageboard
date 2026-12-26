@@ -60,9 +60,10 @@ public final class HellEvents {
             WorldServer hell = serverPlayer.getServer().getWorld(HellDimension.ID);
             int x = event.getPos().getX();
             int z = event.getPos().getZ();
-            BlockPos floor = hell.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+            int y = 64;
+            prepareRespawnPocket(hell, x, y, z);
             serverPlayer.changeDimension(HellDimension.ID,
-                    new HellTeleporter(hell, x, floor.getY() + 1, z));
+                    new HellTeleporter(hell, x, y, z));
         } else if (dimension == HellDimension.ID && event.getPos().getY() >= 123) {
             WorldServer overworld = serverPlayer.getServer().getWorld(0);
             int x = event.getPos().getX();
