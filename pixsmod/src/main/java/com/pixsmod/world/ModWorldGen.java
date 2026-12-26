@@ -49,7 +49,7 @@ public final class ModWorldGen implements IWorldGenerator {
             int z = (chunkZ << 4) + random.nextInt(16);
             int y = random.nextInt(5);
             BlockPos pos = new BlockPos(x, y, z);
-            if (world.getBlockState(pos).getBlock() == Blocks.BEDROCK && random.nextInt(4) == 0) {
+            if ((world.getBlockState(pos).getBlock() == Blocks.BEDROCK || world.getBlockState(pos).getBlock() == ModBlocks.MINEABLE_BEDROCK) && random.nextInt(4) == 0) {
                 world.setBlockState(pos, ores[random.nextInt(ores.length)].getDefaultState(), 2);
             }
         }
