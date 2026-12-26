@@ -104,6 +104,126 @@ def model(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+
+
+def entity_texture(rgb, seed, width=64, height=64):
+    rng = random.Random(seed)
+    rows = []
+    for y in range(height):
+        row = []
+        for x in range(width):
+            shade = 0.72 + 0.22 * ((x + y) % 5) / 4.0
+            noise = rng.choice((-7, -3, 0, 2, 5))
+            px = tuple(max(0, min(255, int(channel * shade) + noise)) for channel in rgb) + (255,)
+            row.append(px)
+        rows.append(row)
+    # A restrained visor/face motif, kept within the front-head UV region.
+    for y in range(min(8, height)):
+        for x in range(min(8, width)):
+            if y in (2, 6) or x in (0, 7):
+                rows[y][x] = (35, 36, 39, 255)
+            elif y in (3, 4) and x in (2, 5):
+                rows[y][x] = (220, 225, 226, 255)
+    return rows
+
+
+def armor_layer(rgb, seed, leggings=False):
+    width, height = 64, 32
+    rows = []
+    rng = random.Random(seed)
+    for y in range(height):
+        row = []
+        for x in range(width):
+            # transparent outside the atlas' central armor islands
+            active = (4 <= x < 60 and 1 <= y < 31)
+            if not active:
+                row.append((0, 0, 0, 0))
+                continue
+            shade = 0.68 + 0.30 * ((x * 3 + y) % 7) / 6.0
+            if (x + y) % 13 == 0:
+                shade *= 0.72
+            noise = rng.choice((-3, 0, 0, 2))
+            row.append(tuple(max(0, min(255, int(v * shade) + noise)) for v in rgb) + (255,))
+        rows.append(row)
+    return rows
+
+
+def texture_entities():
+    entity_colors = {
+        "limited_skeleton": (174, 157, 128),
+        "ancient_soldier": (126, 91, 65),
+        "metal_man_copper": (170, 87, 44),
+        "metal_man_silver": (158, 184, 200),
+        "metal_man_lead": (80, 91, 105),
+        "metal_man_gold": (192, 148, 37),
+        "metal_man_iron": (116, 123, 130),
+        "living_fire": (26, 27, 38),
+        "pearler": (37, 24, 49),
+        "prize_slime": (45, 102, 225),
+    }
+    entity_dir = ASSET / "textures/entity"
+    for i, (name, color) in enumerate(entity_colors.items()):
+        write_png(entity_dir / (name + ".png"), entity_texture(color, 1200 + i))
+    write_png(entity_dir / "red_fish.png", entity_texture((188, 42, 35), 1310, 64, 32))
+    write_png(entity_dir / "brown_fish.png", entity_texture((116, 71, 39), 1311, 64, 32))
+    write_png(entity_dir / "arrow_stalker.png", entity_texture((115, 83, 49), 1312, 32, 16))
+
+
+def texture_armor(metals):
+    armor_dir = ASSET / "textures/models/armor"
+    for i, (metal, color) in enumerate(metals.items()):
+        write_png(armor_dir / (metal + "_layer_1.png"), armor_layer(color, 1400 + i))
+        write_png(armor_dir / (metal + "_layer_2.png"), armor_layer(color, 1500 + i, True))
+    rust = (120, 74, 53)
+    write_png(armor_dir / "rusted_iron_layer_1.png", armor_layer(rust, 1501))
+    write_png(armor_dir / "rusted_iron_layer_2.png", armor_layer(rust, 1502, True))
+
+
+def texture_hell_blocks():
+    bedrock = []
+    sulfur = []
+    fire = []
+    for y in range(16):
+        rb, rs, rf = [], [], []
+        for x in range(16):
+            n = (x * 7 + y * 11) % 23
+            rb.append((38 + n, 35 + n, 34 + n, 255))
+            s = 95 + ((x * 13 + y * 5) % 70)
+            rs.append((min(255, s + 45), min(255, s + 25), max(0, s - 50), 255))
+            # cold blue flame palette
+            f = 70 + ((x * 9 + y * 15) % 100)
+            rf.append((max(0, f - 45), max(0, f - 10), min(255, f + 80), 230))
+        bedrock.append(rb)
+        sulfur.append(rs)
+        fire.append(rf)
+    write_png(ASSET / "textures/blocks/mineable_bedrock.png", bedrock)
+    write_png(ASSET / "textures/blocks/sulfur.png", sulfur)
+    write_png(ASSET / "textures/blocks/sulfur_fire.png", fire)
+
+
+def register_hell_block_models(lang):
+    for name in ("mineable_bedrock", "sulfur"):
+        model(ASSET / "models/block" / (name + ".json"), {
+            "parent": "block/cube_all",
+            "textures": {"all": "pixsmod:blocks/" + name}
+        })
+        model(ASSET / "blockstates" / (name + ".json"), {
+            "variants": {"normal": {"model": "pixsmod:" + name}}
+        })
+        model(ASSET / "models/item" / (name + ".json"), {
+            "parent": "pixsmod:block/" + name
+        })
+        lang["tile.pixsmod:" + name + ".name"] = name.replace("_", " ").capitalize()
+    model(ASSET / "models/block/sulfur_fire.json", {
+        "parent": "block/cross",
+        "textures": {"cross": "pixsmod:blocks/sulfur_fire"}
+    })
+    model(ASSET / "blockstates/sulfur_fire.json", {
+        "variants": {"normal": {"model": "pixsmod:sulfur_fire"}}
+    })
+    lang["tile.pixsmod:sulfur_fire.name"] = "Sulfur Fire"
+
+
 def main():
     metals = {
         "copper": (210, 112, 54),
@@ -175,6 +295,29 @@ def main():
                 "textures": {"layer0": "pixsmod:items/" + name}
             })
             lang["item." + name + ".name"] = metal.capitalize() + " " + part.capitalize()
+
+    texture_entities()
+    texture_armor(metals)
+    texture_hell_blocks()
+    register_hell_block_models(lang)
+
+    # Rusted soldier equipment uses a deliberately oxidized, low-saturation palette.
+    rust = (132, 82, 58)
+    for part in ("sword", "helmet", "chestplate", "leggings", "boots"):
+        name = "rusted_iron_" + part
+        if part == "sword":
+            write_png(ASSET / "textures/items" / (name + ".png"), tool_texture(rust, "sword"))
+            model(ASSET / "models/item" / (name + ".json"), {
+                "parent": "item/handheld",
+                "textures": {"layer0": "pixsmod:items/" + name}
+            })
+        else:
+            write_png(ASSET / "textures/items" / (name + ".png"), armor_icon(rust, part))
+            model(ASSET / "models/item" / (name + ".json"), {
+                "parent": "item/generated",
+                "textures": {"layer0": "pixsmod:items/" + name}
+            })
+        lang["item." + name + ".name"] = "Rusted Iron " + part.capitalize()
 
     (ASSET / "lang").mkdir(parents=True, exist_ok=True)
     with (ASSET / "lang/en_us.lang").open("w", encoding="utf-8") as out:
