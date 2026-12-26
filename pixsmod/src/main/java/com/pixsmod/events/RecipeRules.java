@@ -8,7 +8,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistry;
 
-/** The stone axe is the only vanilla stone-tier tool retained in this overhaul. */
+/** Keep vanilla unlock IDs valid, but make four removed stone tools impossible to craft. */
 @Mod.EventBusSubscriber(modid = PixsMod.MODID)
 public final class RecipeRules {
     private RecipeRules() { }
@@ -17,10 +17,16 @@ public final class RecipeRules {
     @SuppressWarnings("unchecked")
     public static void removeStoneToolRecipes(RegistryEvent.Register<IRecipe> event) {
         ForgeRegistry<IRecipe> registry = (ForgeRegistry<IRecipe>) event.getRegistry();
-        registry.remove(new ResourceLocation("minecraft", "stone_pickaxe"));
-        registry.remove(new ResourceLocation("minecraft", "stone_shovel"));
-        registry.remove(new ResourceLocation("minecraft", "stone_sword"));
-        registry.remove(new ResourceLocation("minecraft", "stone_hoe"));
+        disable(registry, "minecraft:stone_pickaxe");
+        disable(registry, "minecraft:stone_shovel");
+        disable(registry, "minecraft:stone_sword");
+        disable(registry, "minecraft:stone_hoe");
         // minecraft:stone_axe is intentionally left available.
+    }
+
+    private static void disable(ForgeRegistry<IRecipe> registry, String id) {
+        ResourceLocation location = new ResourceLocation(id);
+        registry.remove(location);
+        registry.register(new DisabledRecipe(location));
     }
 }
