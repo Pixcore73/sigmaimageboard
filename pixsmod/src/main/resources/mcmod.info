@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "pixsmod",
+    "name": "PixsMod",
+    "description": "A difficult survival overhaul for Minecraft 1.12.2.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Pixcore73"],
+    "credits": "Original clean rebuild",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
