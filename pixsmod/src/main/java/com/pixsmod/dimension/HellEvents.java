@@ -1,0 +1,94 @@
+package com.pixsmod.dimension;
+
+import com.pixsmod.PixsMod;
+import com.pixsmod.blocks.BlockMineableBedrock;
+import com.pixsmod.world.InvasionData;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraftforge.event.world.ChunkEvent;
+import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent.Clone;
+import net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.common.DimensionManager;
+
+/** The mineable bedrock layer is the only Earth/Hell entrance and Hell exit. */
+@Mod.EventBusSubscriber(modid = PixsMod.MODID, value = Side.SERVER)
+public final class HellEvents {
+    private HellEvents() { }
+
+    @SubscribeEvent
+    public static void onChunkLoad(ChunkEvent.Load event) {
+        World world = event.getWorld();
+        if (world.isRemote) return;
+        Chunk chunk = event.getChunk();
+        int minY = world.provider.getDimension() == 0 ? 0 : 120;
+        int maxY = world.provider.getDimension() == 0 ? 5 : 128;
+        if (world.provider.getDimension() != 0 && world.provider.getDimension() != HellDimension.ID) return;
+
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                for (int y = minY; y < maxY; y++) {
+                    BlockPos pos = new BlockPos((chunk.x << 4) + x, y, (chunk.z << 4) + z);
+                    if (chunk.getBlockState(pos).getBlock() == Blocks.BEDROCK) {
+                        chunk.setBlockState(pos, com.pixsmod.init.ModBlocks.MINEABLE_BEDROCK.getDefaultState());
+                    }
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBedrockBreak(BlockEvent.BreakEvent event) {
+        World world = event.getWorld();
+        if (world.isRemote || !(event.getState().getBlock() instanceof BlockMineableBedrock)) return;
+        EntityPlayer player = event.getPlayer();
+        if (!(player instanceof EntityPlayerMP)) return;
+        EntityPlayerMP serverPlayer = (EntityPlayerMP) player;
+        int dimension = world.provider.getDimension();
+
+        if (dimension == 0 && event.getPos().getY() == 0) {
+            InvasionData.get(world).connectHell(world.getTotalWorldTime());
+            DimensionManager.initDimension(HellDimension.ID);
+            WorldServer hell = serverPlayer.getServer().getWorld(HellDimension.ID);
+            int x = event.getPos().getX();
+            int z = event.getPos().getZ();
+            BlockPos floor = hell.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+            serverPlayer.changeDimension(HellDimension.ID,
+                    new HellTeleporter(hell, x, floor.getY() + 1, z));
+        } else if (dimension == HellDimension.ID && event.getPos().getY() >= 123) {
+            WorldServer overworld = serverPlayer.getServer().getWorld(0);
+            int x = event.getPos().getX();
+            int z = event.getPos().getZ();
+            BlockPos surface = overworld.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+            serverPlayer.changeDimension(0,
+                    new HellTeleporter(overworld, x, surface.getY() + 1, z));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRespawn(PlayerRespawnEvent event) {
+        if (event.getPlayer().world.isRemote || !(event.getPlayer() instanceof EntityPlayerMP)) return;
+        EntityPlayerMP player = (EntityPlayerMP) event.getPlayer();
+        DimensionManager.initDimension(HellDimension.ID);
+        WorldServer hell = player.getServer().getWorld(HellDimension.ID);
+        WorldServer overworld = player.getServer().getWorld(0);
+        BlockPos spawn = overworld.getSpawnPoint();
+        double angle = hell.rand.nextDouble() * Math.PI * 2.0D;
+        double distance = hell.rand.nextDouble() * 2000.0D;
+        int x = spawn.getX() + (int)(Math.cos(angle) * distance);
+        int z = spawn.getZ() + (int)(Math.sin(angle) * distance);
+        BlockPos floor = hell.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+        player.changeDimension(HellDimension.ID,
+                new HellTeleporter(hell, x, floor.getY() + 1, z));
+    }
+}
