@@ -15,7 +15,10 @@ public final class ModBlocks {
     public static final Block SILVER_ORE = new BlockOreDeposit("silver", ModItems.MEDIUM_SILVER, 3.5F, 2);
     public static final Block LEAD_ORE = new BlockOreDeposit("lead", ModItems.MEDIUM_LEAD, 3.0F, 1);
     public static final Block IRON_ORE = new BlockOreDeposit("iron", ModItems.MEDIUM_IRON, 3.0F, 1);
-    public static final Block GOLD_ORE = new BlockOreDeposit("gold", ModItems.MEDIUM_GOLD, 3.0F, 2);\n    public static final Block MINEABLE_BEDROCK = new com.pixsmod.blocks.BlockMineableBedrock();\n    public static final Block SULFUR = new com.pixsmod.blocks.BlockSulfur();\n    public static final Block SULFUR_FIRE = new com.pixsmod.blocks.BlockSulfurFire();
+    public static final Block GOLD_ORE = new BlockOreDeposit("gold", ModItems.MEDIUM_GOLD, 3.0F, 2);
+    public static final Block MINEABLE_BEDROCK = new com.pixsmod.blocks.BlockMineableBedrock();
+    public static final Block SULFUR = new com.pixsmod.blocks.BlockSulfur();
+    public static final Block SULFUR_FIRE = new com.pixsmod.blocks.BlockSulfurFire();
 
     public static void register() { }
 
