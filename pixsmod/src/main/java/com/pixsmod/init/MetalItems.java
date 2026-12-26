@@ -1,6 +1,7 @@
 package com.pixsmod.init;
 
 import com.pixsmod.PixsMod;
+import com.pixsmod.init.ModBlocks;
 import com.pixsmod.items.ItemMetalPickaxe;
 import com.pixsmod.items.ItemMetalAxe;
 import net.minecraft.init.Items;
@@ -162,6 +163,11 @@ public final class MetalItems {
         addMetalRecipes("lead", LEAD_INGOT, LEAD_PICKAXE, LEAD_AXE, LEAD_SHOVEL, LEAD_SWORD, LEAD_HOE);
         addMetalRecipes("gold", GOLD_INGOT, GOLD_PICKAXE, GOLD_AXE, GOLD_SHOVEL, GOLD_SWORD, GOLD_HOE);
         addMetalRecipes("iron", IRON_INGOT, IRON_PICKAXE, IRON_AXE, IRON_SHOVEL, IRON_SWORD, IRON_HOE);
+        addStorageRecipe("copper", COPPER_INGOT, ModBlocks.COPPER_BLOCK);
+        addStorageRecipe("silver", SILVER_INGOT, ModBlocks.SILVER_BLOCK);
+        addStorageRecipe("lead", LEAD_INGOT, ModBlocks.LEAD_BLOCK);
+        addStorageRecipe("gold", GOLD_INGOT, ModBlocks.GOLD_BLOCK);
+        addStorageRecipe("iron", IRON_INGOT, ModBlocks.IRON_BLOCK);
     }
 
     private static void addMetalRecipes(String metal, Item ingot, Item pick, Item axe,
@@ -187,6 +193,11 @@ public final class MetalItems {
                 new ItemStack(getArmor(metal, EntityEquipmentSlot.LEGS)), "MMM", "M M", "M M", 'M', ingot);
         GameRegistry.addShapedRecipe(PixsMod.id(metal + "_boots"), null,
                 new ItemStack(getArmor(metal, EntityEquipmentSlot.FEET)), "M M", "M M", 'M', ingot);
+    }
+
+    private static void addStorageRecipe(String metal, Item ingot, net.minecraft.block.Block block) {
+        GameRegistry.addShapedRecipe(PixsMod.id(metal + "_block"), null,
+                new ItemStack(block), "III", "III", "III", 'I', ingot);
     }
 
     private static Item nuggetFor(String metal) {
