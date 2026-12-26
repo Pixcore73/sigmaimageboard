@@ -302,8 +302,8 @@ def main():
                 "textures": {"layer0": "pixsmod:items/" + item}
             })
         lang["tile.pixsmod:" + ore + ".name"] = metal.capitalize() + " Ore"
-        lang["item.medium_" + metal + "_nugget.name"] = "Medium " + metal.capitalize() + " Ore Nugget"
-        lang["item." + refined + ".name"] = metal.capitalize() + " Nugget"
+        lang["item.pixsmod:medium_" + metal + "_nugget.name"] = "Medium " + metal.capitalize() + " Ore Nugget"
+        lang["item.pixsmod:" + refined + ".name"] = metal.capitalize() + " Nugget"
 
     # Metal ingots, hand tools and armor use the same restrained 16x16 pixel language.
     for metal in metals:
@@ -314,7 +314,7 @@ def main():
             "parent": "item/generated",
             "textures": {"layer0": "pixsmod:items/" + ingot}
         })
-        lang["item." + ingot + ".name"] = metal.capitalize() + " Ingot"
+        lang["item.pixsmod:" + ingot + ".name"] = metal.capitalize() + " Ingot"
         for part in ("pickaxe", "axe", "shovel", "sword", "hoe"):
             name = metal + "_" + part
             write_png(ASSET / "textures/items" / (name + ".png"),
@@ -323,7 +323,7 @@ def main():
                 "parent": "item/handheld",
                 "textures": {"layer0": "pixsmod:items/" + name}
             })
-            lang["item." + name + ".name"] = metal.capitalize() + " " + part.capitalize()
+            lang["item.pixsmod:" + name + ".name"] = metal.capitalize() + " " + part.capitalize()
         for part in ("helmet", "chestplate", "leggings", "boots"):
             name = metal + "_" + part
             write_png(ASSET / "textures/items" / (name + ".png"),
@@ -332,7 +332,7 @@ def main():
                 "parent": "item/generated",
                 "textures": {"layer0": "pixsmod:items/" + name}
             })
-            lang["item." + name + ".name"] = metal.capitalize() + " " + part.capitalize()
+            lang["item.pixsmod:" + name + ".name"] = metal.capitalize() + " " + part.capitalize()
 
     texture_entities()
     texture_armor(metals)
@@ -342,7 +342,7 @@ def main():
         "parent": "item/generated",
         "textures": {"layer0": "pixsmod:items/iron_chunk"}
     })
-    lang["item.iron_chunk.name"] = "Iron Chunk"
+    lang["item.pixsmod:iron_chunk.name"] = "Iron Chunk"
     texture_hell_blocks()
     register_hell_block_models(lang)
     register_metal_storage_models(metals, lang)
@@ -363,7 +363,7 @@ def main():
                 "parent": "item/generated",
                 "textures": {"layer0": "pixsmod:items/" + name}
             })
-        lang["item." + name + ".name"] = "Rusted Iron " + part.capitalize()
+        lang["item.pixsmod:" + name + ".name"] = "Rusted Iron " + part.capitalize()
 
     (ASSET / "lang").mkdir(parents=True, exist_ok=True)
     with (ASSET / "lang/en_us.lang").open("w", encoding="utf-8") as out:
