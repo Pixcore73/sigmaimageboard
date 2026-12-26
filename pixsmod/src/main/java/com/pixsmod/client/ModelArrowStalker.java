@@ -11,7 +11,7 @@ public final class ModelArrowStalker extends ModelBase {
     private final ModelRenderer tailRight;
 
     public ModelArrowStalker() {
-        textureWidth = 32;
+        textureWidth = 64;
         textureHeight = 16;
         shaft = new ModelRenderer(this, 0, 0);
         shaft.addBox(-1.0F, -1.0F, -6.0F, 2, 2, 12);
