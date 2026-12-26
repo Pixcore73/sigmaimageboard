@@ -45,6 +45,7 @@ public final class SurvivalRules {
     @SubscribeEvent
     public void onKnockback(LivingKnockBackEvent event) {
         EntityLivingBase entity = event.getEntityLiving();
+        if (!(entity instanceof net.minecraft.entity.monster.IMob)) return;
         if (entity instanceof net.minecraft.entity.passive.EntityBat) return;
         String name = entity.getClass().getSimpleName().toLowerCase(java.util.Locale.ROOT);
         if (name.contains("mouse") || name.contains("tiny") || name.contains("mite")) return;
