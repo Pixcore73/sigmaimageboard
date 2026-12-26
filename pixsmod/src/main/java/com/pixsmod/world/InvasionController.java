@@ -51,7 +51,7 @@ public final class InvasionController {
             }
         }
         if (nearbyPrize) {
-            data.setNextPrizeAt(now + 24000L);
+            data.setNextPrizeAt(now + 7200000L);
             return;
         }
         EntityPlayer player = randomPlayer(world);
