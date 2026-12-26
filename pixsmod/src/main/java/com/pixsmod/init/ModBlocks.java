@@ -35,7 +35,9 @@ public final class ModBlocks {
     @SubscribeEvent
     public static void registerBlockItems(RegistryEvent.Register<Item> event) {
         event.getRegistry().registerAll(itemBlock(COPPER_ORE), itemBlock(SILVER_ORE),
-                itemBlock(LEAD_ORE), itemBlock(IRON_ORE), itemBlock(GOLD_ORE));
+                itemBlock(LEAD_ORE), itemBlock(IRON_ORE), itemBlock(GOLD_ORE),
+                itemBlock(MINEABLE_BEDROCK), itemBlock(SULFUR), itemBlock(COPPER_BLOCK),
+                itemBlock(SILVER_BLOCK), itemBlock(LEAD_BLOCK), itemBlock(GOLD_BLOCK), itemBlock(IRON_BLOCK));
     }
 
     private static ItemBlock itemBlock(Block block) {
