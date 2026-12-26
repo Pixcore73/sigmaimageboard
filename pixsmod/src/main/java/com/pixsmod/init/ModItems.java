@@ -36,7 +36,7 @@ public final class ModItems {
     public static void registerItems(RegistryEvent.Register<Item> event) {
         event.getRegistry().registerAll(MEDIUM_COPPER, MEDIUM_SILVER, MEDIUM_LEAD,
                 MEDIUM_IRON, MEDIUM_GOLD, COPPER_NUGGET, SILVER_NUGGET,
-                LEAD_NUGGET, IRON_NUGGET, GOLD_NUGGET);
+                LEAD_NUGGET, IRON_NUGGET, GOLD_NUGGET);\n        event.getRegistry().registerAll(MetalItems.all().toArray(new Item[0]));
     }
 
     public static void registerSmelting() {
@@ -44,6 +44,6 @@ public final class ModItems {
         GameRegistry.addSmelting(MEDIUM_SILVER, new ItemStack(SILVER_NUGGET, 4), 0.1F);
         GameRegistry.addSmelting(MEDIUM_LEAD, new ItemStack(LEAD_NUGGET, 4), 0.1F);
         GameRegistry.addSmelting(MEDIUM_IRON, new ItemStack(IRON_NUGGET, 4), 0.1F);
-        GameRegistry.addSmelting(MEDIUM_GOLD, new ItemStack(GOLD_NUGGET, 4), 0.1F);
+        GameRegistry.addSmelting(MEDIUM_GOLD, new ItemStack(GOLD_NUGGET, 4), 0.1F);\n        MetalItems.registerRecipes();
     }
 }
